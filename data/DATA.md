@@ -5,8 +5,22 @@
 The data structure has been flattened to ease pipeline from
 [Excel](https://nysemail.sharepoint.com/:x:/t/its.grp.UX-Design-Team/IQDp35wRYzFSTpm4rXZ-twIlAX6C9VzwI-i4Dcde6B_GnpE?e=6Foucx&nav=MTVfe0U0RDJEQUFELUYyRjQtNEMwNS1BODhCLUU0QTdBRDhENzJBRn0).
 
-**Nota bene**: the `team_score` and `flag_rating` values shown here should override all other sources of information.
-Justifications are provided and can be augmented when necessary.
+Each entry can carry `team_score`, `team_date`, `override_justification`,
+`auditor_score`, `auditor_date`, `auditor_report_url`, `auditor_deck_url`,
+`blocked`, `blocked_note`, and a legacy `flag_rating`. **`flag_rating` is
+read from the file but never used by the generator** — it's a holdover from
+before the two-score model and is not surfaced anywhere in the output; treat
+it as informational only. `blocked_note` is likewise internal-only and never
+reaches the client.
+
+`team_score` and `auditor_score` never override one another outright. A
+site's manual score (see `manualScore()` in `src/status.ts`) is the **newest
+dated** result between the two: `team_date` and `auditor_date` (`YYYY-MM` or a
+full `YYYY-MM-DD`) decide the winner. An undated `team_score` yields to any
+dated `auditor_score`; when neither side is dated, `team_score` wins as the
+deliberate call. Only the latest Auditor result is ever kept in
+`auditor_score` — see the `history/` section for how earlier audits still
+reach the trend chart.
 
 ## exclude_list.json
 
@@ -61,45 +75,61 @@ matches no site, and any that replaced an already-named agency — so nothing is
 silent. Add or edit entries, then re-run `npm run generate` (or
 `npm run generate:offline`).
 
-## dcts.json and dct-aliases.json
+## dct-portfolios.json
 
-`dcts.json` is the cached copy of the public DCT list at
-https://its.ny.gov/dcts: each Deputy Commissioner for Technology and the agency
-tokens in their portfolio, exactly as the page lists them. The generator
-re-scrapes the page on every run and rewrites this file; if the page is
-unreachable or its markup changes, the last cached copy is used with a warning.
-Refresh it alone with `npm run generate:dcts`. Don't hand-edit it.
-
-`dct-aliases.json` is hand-maintained. It maps a page token to the agency names
-this dashboard uses when they differ (`"HCR": ["DHCR"]`, `"NYSP": ["DSP",
-"Division of State Police"]`). A token already matches an agency of the same
-name, case-insensitively, so an entry only lists the extra names. The generator
-logs every token that matches no scanned site so a missing alias is visible.
-Sites whose agency sits in no portfolio get `dct: null` and show as
-**No DCT assigned**.
-
-## dct-portfolio-additions.json
-
-The public page doesn't list every agency a DCT serves. This hand-maintained
-file fills the gaps, keyed by the DCT's name exactly as the page shows it, with
-the agency names this dashboard uses:
+Hand-maintained. This file is the **only** source of DCT grouping — the public
+page at https://its.ny.gov/dcts is no longer scraped at build time (its markup
+drifted and produced wrong groupings). Shape:
 
 ```json
 {
-  "additions": {
-    "Kathryn Shelton": ["Elections", "OSC", "NYSERDA", "NYSTA"]
-  }
+  "_comment": "…",
+  "portfolios": [
+    {
+      "dct": "Kathryn Shelton",
+      "label": "Emerging Services",
+      "agencies": ["Elections", "OSC", "NYSERDA", "NYSTA", "…"],
+      "domains": ["some-exception.ny.gov"]
+    }
+  ],
+  "unassigned": ["BPCA", "DCB", "…"]
 }
 ```
 
-Resolution runs in two passes. The public page assigns first, then the
-additions fill in agencies the page left out. **The page always wins:** an
-agency the page lists under one DCT stays there even if this file names
-another, and the run logs the conflict so the two lists can be reconciled. A
-key that matches no DCT on the page is logged and ignored. Names that match no
-scanned site are kept and attach when sites appear; the log lists them too.
-Chart labels still come from the page's own tokens, so a portfolio filled in
-here keeps its short label.
+Field reference:
+
+| Field | Required | Meaning |
+|---|---|---|
+| `dct` | yes | The DCT's name. Shown in the table and used for `?dct=` links. A row without one is skipped with a warning. |
+| `label` | no | The chart's bar label for this portfolio. Falls back to the comma-joined `agencies` list when omitted. |
+| `agencies` | no | Dashboard agency names this DCT owns, matched **case-insensitively**. An agency claimed by two portfolios goes to the first one in the file (logged as contested). An agency that matches no scanned site is logged but kept, so the file can name a member before its first scan. |
+| `domains` | no | Individual site domains to place in this portfolio regardless of their agency. A `domains` entry **beats** the agency mapping. |
+| `unassigned` (top-level) | no | A reminder list of agencies with scanned sites that no portfolio claims. The build never reads it for grouping — it's a checklist for the team. An agency listed here that's also in a portfolio is flagged as a stale reminder. |
+
+**Worked example — moving an agency to a different portfolio.** Say `DPS`
+currently sits under Michele Jones's portfolio and needs to move to Kathryn
+Shelton's. Remove `"DPS"` from Michele Jones's `agencies` array and add it to
+Kathryn Shelton's, then run `npm run generate` (or `npm run generate:offline`).
+Every DPS site is re-stamped with `dct: "Kathryn Shelton"`, and because history
+grouping follows each site's *current* portfolio (see `history/` below), the
+whole trend series for those sites moves with them — no separate history edit
+needed.
+
+After editing, review the file against the public page with
+`npm run generate:dcts` (`--dcts-only`). It fetches https://its.ny.gov/dcts and
+prints a diff — DCTs on one side only, page tokens missing from the file, and
+file agencies not on the page — using `dct-aliases.json` to translate page
+tokens. It never writes to `dct-portfolios.json`; treat its output as a punch
+list for a manual edit.
+
+## dct-aliases.json
+
+Hand-maintained, and now **review-only** — it no longer feeds the build. It
+maps a public-page token to the agency name(s) this dashboard uses when they
+differ (`"HCR": ["DHCR"]`, `"NYSP": ["DSP", "Division of State Police"]`), so
+`npm run generate:dcts` can match page tokens against `dct-portfolios.json`
+agencies when printing its diff. A token already matching an agency of the
+same name, case-insensitively, needs no entry — only the extra names go here.
 
 ## auditor-runs.json and auditor-case-map.json
 
@@ -129,10 +159,12 @@ extra audits of the site.
 
 At generation time every completed, mapped run becomes an entry in the site's
 `auditorRuns` (oldest first), and the trend chart plots one manual-audit point
-per run. `manual-data.json` stays the team's curated layer: its
-`auditor_score`, `auditor_report_url`, and `auditor_date` win when set, and the
-latest run fills them when they are empty. A domain that exists only in the
-run history still becomes a site so its audits show.
+per run. Only the **latest** Auditor result is ever shown as `auditorScore`: a
+hand-entered `auditor_score` in `manual-data.json` is kept only while its
+`auditor_date` is at least as recent as the latest completed desktop run here
+(an undated manual score counts as older); otherwise the run replaces it,
+along with `auditor_report_url` and `auditor_date`. A domain that exists only
+in the run history still becomes a site so its audits show.
 
 ## history/
 
@@ -160,8 +192,10 @@ the trend chart; the generator compiles them into the `history` block of
   file is rewritten on every run and is replaced the first time a real snapshot
   exists for that month.
 - Agency and DCT for the trend come from the current data when a site still
-  exists, so grouping stays consistent across the series. Excluded sites are
-  dropped from history too.
+  exists, so grouping stays consistent across the series: a site's whole trend
+  series is grouped under whatever portfolio `data/dct-portfolios.json` assigns
+  its agency to today, not whatever portfolio it was in when each snapshot was
+  captured. Excluded sites are dropped from history too.
 - A site with Axe Auditor run history plots one manual-audit point per
   completed run. Without run history, an auditor score plots in the first
   month a snapshot carried it, or in `auditor_date` from `manual-data.json`

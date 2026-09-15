@@ -17,12 +17,13 @@ export const NO_DCT = 'No DCT assigned';
 
 /**
  * A Deputy Commissioner for Technology and the agencies in their portfolio,
- * scraped from https://its.ny.gov/dcts at generation time. `agencies` are the
- * page's own tokens ("DOL", "Ag & Markets", …) and double as the group's
- * chart label — the portfolio is what's compared, not the person.
+ * from the hand-maintained `data/dct-portfolios.json`. `label` (when set) is
+ * the group's chart label, else the agency list is — the portfolio is what's
+ * compared, not the person.
  */
 export interface DctGroup {
   name: string;
+  label: string | null;
   agencies: string[];
 }
 
@@ -123,11 +124,17 @@ export interface Site {
 
   // --- Manual layer (from manual-data.json, merged at build time) ---
   /**
-   * Team review / override score (0–100). The HIGHEST-priority signal in the
-   * official-score chain — a human-set number that wins over every automated
-   * source when present. `null` when the team hasn't scored the site.
+   * Team review / override score (0–100), a human-set number. Competes with
+   * `auditorScore` on recency for the site's MANUAL score (see
+   * `manualScore()` in status.ts). `null` when the team hasn't scored the site.
    */
   teamScore: number | null;
+  /**
+   * When the team override was decided (`YYYY-MM-DD` or `YYYY-MM`). A dated
+   * override beats an older Auditor score; an undated one yields to any dated
+   * Auditor result.
+   */
+  teamDate: string | null;
   /**
    * Short human rationale for the team's `teamScore` (why they overrode the
    * automated numbers). Surfaced via a note disclosure in the succinct view.

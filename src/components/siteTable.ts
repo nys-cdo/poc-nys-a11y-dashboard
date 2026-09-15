@@ -1,11 +1,15 @@
 import { NO_DCT, type DashboardData, type Site, type Status } from '../types';
 import {
+  automatedScore,
   dctKey,
   highIssues,
-  officialScore,
-  officialStatus,
-  scoreSourceLabel,
+  manualScore,
+  scoreSourceName,
   siteCoverage,
+  siteStatus,
+  type AutomatedSource,
+  type ManualScore,
+  type ManualSource,
   type ScoreSource,
 } from '../status';
 import { buildSitesCsv } from '../csv';
@@ -15,26 +19,34 @@ import {
   statusLabel,
   formatScore,
   formatCount,
+  formatMonth,
   esc,
   safeHref,
 } from '../format';
 import { openSiteDetail } from './siteDetail';
 
 /**
- * Site-level table (PRD §6.4). Two modes:
+ * Site-level table (PRD §6.4). Every mode splits a site's two scores into two
+ * column groups that are never blended:
  *
- *  - 'succinct' (default): Domain | Agency | DCT | Score | Source | Coverage |
- *    Issues | Notes | Status. The Score cell shows the OFFICIAL value; Source
- *    says which signal supplied it; Coverage is the pages the automated score
- *    rests on; Issues opens the site's issue profile; Notes carries a
- *    source-driven annotation (team rationale, auditor report/deck links).
- *  - 'full' (the `?full` advanced view): every automated + manual signal side
- *    by side, plus a Team score column, issue counts, status chip, flags, and
- *    report links. Never renders notes (overrideJustification / blocked_note).
+ *  - MANUAL: a person's verdict (Axe Auditor or a team override) and when it
+ *    was made. It ages, so it informs but never colors the status.
+ *  - AUTOMATED: the monthly scanner (axe Monitor, else SiteImprove), the pages
+ *    behind it, and the open issues it found. The status badge follows this
+ *    score, so a team remediating month to month watches it move.
+ *
+ * Two modes:
+ *
+ *  - 'succinct' (default): Domain | Agency | DCT | Manual score | Manual source |
+ *    Automated score | Automated source | Pages tested | Open issues | Status.
+ *    The manual source cell carries that source's affordances (a team rationale
+ *    tooltip, the Auditor report/deck links).
+ *  - 'full' (the `?full` advanced view): the same two groups with every raw
+ *    signal behind them, plus issue counts, status chip, flags, and report
+ *    links. Never renders notes (overrideJustification / blocked_note).
  *
  * Built on nys-table (native <table> in its slot) for NYSDS styling + built-in
- * column sorting. Filterable by DCT, agency, and status; the "official score"
- * is the single number every mode agrees on.
+ * column sorting. Filterable by DCT, agency, and status.
  */
 export type TableMode = 'succinct' | 'full';
 export type StatusFilter = 'all' | Status | 'unknown' | 'blocked';
@@ -170,7 +182,7 @@ export function renderSiteTable(
   let statusFilter: StatusFilter = initial.status;
 
   const rows = data.sites
-    .map((site) => ({ site, status: officialStatus(site, rubric) }))
+    .map((site) => ({ site, status: siteStatus(site, rubric) }))
     .sort((a, b) => a.site.domain.localeCompare(b.site.domain));
   const siteByDomain = new Map(data.sites.map((s) => [s.domain, s]));
 
@@ -197,7 +209,7 @@ export function renderSiteTable(
 
   const rowHtml = mode === 'full' ? fullRowHtml : succinctRowHtml;
 
-  const columnCount = mode === 'full' ? 15 : 9;
+  const columnCount = mode === 'full' ? 19 : 10;
 
   function draw(): void {
     const visible = rows.filter((r) => matches(r.site, r.status));
@@ -282,10 +294,10 @@ export function renderSiteTable(
 
 /**
  * The status badge shared by BOTH table modes, so the succinct and `?full`
- * views always render the official status identically. Strong fill (the updated
- * badge design) + an intent icon (a shape cue beyond color — WCAG 1.4.1) +
- * the visible color label, with the meaning ("Needs urgent attention") appended
- * for screen readers via srText.
+ * views always render the automated status identically. Strong fill (the
+ * updated badge design) + an intent icon (a shape cue beyond color — WCAG
+ * 1.4.1) + the visible color label, with the meaning ("Needs urgent
+ * attention") appended for screen readers via srText.
  */
 function statusBadge(status: Status | 'unknown'): string {
   return `<nys-badge
@@ -303,16 +315,33 @@ function dctCell(site: Site): string {
   return site.dct ? esc(site.dct) : `<span class="muted">${NO_DCT}</span>`;
 }
 
+/** Placeholder for a cell the site has no value for. */
+const BLANK = '<span class="muted">—</span>';
+
+/**
+ * The table's accessible summary. It names the two column groups, because the
+ * grouping is otherwise carried by a border band that only sighted users see.
+ */
 function caption(mode: TableMode): string {
-  return mode === 'full'
-    ? 'All scanned sites with agency, DCT, automated and manual scores, open issues, status, and flags. Scores reflect automated testing only unless a manual score exists.'
-    : 'All sites with agency, DCT, the official accessibility score, its source, coverage, and open issues.';
+  const manualCols =
+    mode === 'full'
+      ? 'manual score, manual source, manual date, Axe Auditor, and team override'
+      : 'manual score and manual source';
+  const automatedCols =
+    mode === 'full'
+      ? 'automated score, automated source, axe Monitor, SiteImprove, pages tested, pages indexed, open issues, and critical plus serious'
+      : 'automated score, automated source, pages tested, and open issues';
+  const lead =
+    mode === 'full'
+      ? 'All scanned sites with agency, DCT, every manual and automated signal, status, flags, and report links.'
+      : 'All sites with agency, DCT, a manual score, an automated score, and the pages and issues behind it.';
+  return `${lead} Scores come in two groups that are never blended: the manual columns (${manualCols}) are a person’s audit, and the automated columns (${automatedCols}) are the monthly scanner. Status reflects the automated score.`;
 }
 
-/** Coverage cell: the pages the automated score rests on, with its kind. */
+/** Pages-tested cell: the pages the automated score rests on, with its kind. */
 function coverageCell(site: Site): string {
   const cov = siteCoverage(site);
-  if (!cov) return '<span class="muted">—</span>';
+  if (!cov) return BLANK;
   return `${formatCount(cov.pages)} <span class="muted">${cov.kind}</span>`;
 }
 
@@ -323,7 +352,7 @@ function coverageCell(site: Site): string {
  */
 function issuesCell(site: Site): string {
   const c = site.axeMonitorIssues;
-  if (!c) return '<span class="muted">—</span>';
+  if (!c) return BLANK;
   const high = highIssues(c) ?? 0;
   return `<button
       type="button"
@@ -333,11 +362,23 @@ function issuesCell(site: Site): string {
     >${formatCount(c.total)}${high ? ` <span class="issues-btn__high">${formatCount(high)} high</span>` : ''}</button>`;
 }
 
-/** Source cell: which signal supplied the official score. */
-function sourceCell(source: ScoreSource): string {
-  if (!source) return '<span class="muted">—</span>';
-  const manual = source === 'team' || source === 'auditor';
-  return `<span class="source source--${manual ? 'manual' : 'automated'}">${esc(scoreSourceLabel(source))}</span>`;
+/**
+ * Manual score cell: the value, with the month it was decided on a muted
+ * second line. Only the latest Auditor result ever reaches here.
+ */
+function manualScoreCell(manual: ManualScore): string {
+  if (manual.value === null) return BLANK;
+  const date = manual.date
+    ? `<span class="score-date">${esc(formatMonth(manual.date))}</span>`
+    : '';
+  return `${formatScore(manual.value)}${date}`;
+}
+
+/** Source name, banded by group so manual and automated read apart. */
+function sourceChip(source: ScoreSource): string {
+  if (!source) return BLANK;
+  const group = source === 'team' || source === 'auditor' ? 'manual' : 'automated';
+  return `<span class="source source--${group}">${esc(scoreSourceName(source))}</span>`;
 }
 
 function caveatLine(mode: TableMode, coveragePct: number): string {
@@ -345,20 +386,21 @@ function caveatLine(mode: TableMode, coveragePct: number): string {
     return `
     <p class="caveat-line caveat-line--table">
       <span aria-hidden="true">⚠</span>
-      axe Monitor and SiteImprove columns are <strong>automated scores</strong> (~${coveragePct}%
-      of issues). Auditor and Team are <strong>manual scores</strong> where one exists. Status color
-      follows the <strong>official score</strong> (team → auditor → axe Monitor → SiteImprove); a
-      <strong>blocked</strong> flag marks a site that could not be scanned or scored (counted as Not scored).
+      <strong>Manual</strong> columns carry a person’s score — the newer of the latest Axe Auditor
+      result and a team override. <strong>Automated</strong> columns carry the monthly scanner
+      (axe Monitor, else SiteImprove, ~${coveragePct}% of issues) with the pages and issues behind it.
+      Status color follows the <strong>automated score</strong> only; a <strong>blocked</strong> flag
+      marks a site that could not be scanned or scored (counted as Not scored).
     </p>`;
   }
   return `
     <p class="caveat-line caveat-line--table">
       <span aria-hidden="true">⚠</span>
-      Score is the <strong>official value</strong> — a team or auditor manual score where one exists,
-      otherwise the automated (~${coveragePct}% of issues) score; <strong>Source</strong> says which.
-      <strong>Coverage</strong> is the pages behind an automated score. <strong>Issues</strong> is the
-      open axe Monitor count (select it for the site’s profile). <strong>Notes</strong> holds a
-      rationale tooltip or a report link.
+      <strong>Manual score</strong> is a person’s verdict — the newer of the latest Axe Auditor result
+      and a team override — with the month it was made; its source cell holds the rationale or the report.
+      <strong>Automated score</strong> is the monthly scanner (~${coveragePct}% of issues), with the
+      pages tested and open issues behind it (select a count for the site’s profile).
+      <strong>Status</strong> follows the automated score.
     </p>`;
 }
 
@@ -368,16 +410,20 @@ function headerCells(mode: TableMode): string {
       <th scope="col">Domain</th>
       <th scope="col">Agency</th>
       <th scope="col">DCT</th>
-      <th scope="col" style="text-align:right">axe Monitor (automated)</th>
-      <th scope="col" style="text-align:right">SiteImprove (automated)</th>
-      <th scope="col" style="text-align:right">Auditor (manual)</th>
-      <th scope="col" style="text-align:right">Team (manual)</th>
+      <th scope="col" class="group-start" style="text-align:right">Manual score</th>
+      <th scope="col">Manual source</th>
+      <th scope="col">Manual date</th>
+      <th scope="col" style="text-align:right">Axe Auditor<span class="visually-hidden"> (manual)</span></th>
+      <th scope="col" style="text-align:right">Team override<span class="visually-hidden"> (manual)</span></th>
+      <th scope="col" class="group-start" style="text-align:right">Automated score</th>
+      <th scope="col">Automated source</th>
+      <th scope="col" style="text-align:right">axe Monitor<span class="visually-hidden"> (automated)</span></th>
+      <th scope="col" style="text-align:right">SiteImprove<span class="visually-hidden"> (automated)</span></th>
       <th scope="col" style="text-align:right">Pages tested<span class="visually-hidden"> (axe Monitor)</span></th>
       <th scope="col" style="text-align:right">Pages indexed<span class="visually-hidden"> (SiteImprove)</span></th>
       <th scope="col" style="text-align:right">Open issues<span class="visually-hidden"> (axe Monitor)</span></th>
       <th scope="col" style="text-align:right">Critical + serious</th>
-      <th scope="col">Source</th>
-      <th scope="col">Status</th>
+      <th scope="col" class="group-start">Status<span class="visually-hidden"> (from the automated score)</span></th>
       <th scope="col">Flags</th>
       <th scope="col">Reports</th>`;
   }
@@ -385,12 +431,13 @@ function headerCells(mode: TableMode): string {
       <th scope="col">Domain</th>
       <th scope="col">Agency</th>
       <th scope="col">DCT</th>
-      <th scope="col" style="text-align:right">Score</th>
-      <th scope="col">Source</th>
-      <th scope="col" style="text-align:right">Coverage<span class="visually-hidden"> (pages)</span></th>
-      <th scope="col" style="text-align:right">Issues</th>
-      <th scope="col">Notes</th>
-      <th scope="col">Status</th>`;
+      <th scope="col" class="group-start" style="text-align:right">Manual score</th>
+      <th scope="col">Manual source</th>
+      <th scope="col" class="group-start" style="text-align:right">Automated score</th>
+      <th scope="col">Automated source</th>
+      <th scope="col" style="text-align:right">Pages tested<span class="visually-hidden"> (behind the automated score)</span></th>
+      <th scope="col" style="text-align:right">Open issues<span class="visually-hidden"> (axe Monitor)</span></th>
+      <th scope="col" class="group-start">Status<span class="visually-hidden"> (from the automated score)</span></th>`;
 }
 
 /* -------------------------------------------------------------------------- */
@@ -436,50 +483,51 @@ function rationaleTooltip(site: Site, index: number): string {
     `<nys-tooltip for="${id}" text="${esc(text)}"></nys-tooltip>`;
 }
 
-/** Contents of the succinct Notes column, chosen by the official score's source:
- *  team → rationale tooltip; auditor → report/deck link icons; monitor → report
- *  link icon; siteimprove/none → nothing. */
-function notesCell(site: Site, source: ScoreSource, index: number): string {
-  switch (source) {
-    case 'team':
-      return rationaleTooltip(site, index);
-    case 'auditor': {
-      const parts: string[] = [];
-      if (site.auditorReportUrl) parts.push(iconLinkButton(site.auditorReportUrl, 'link', 'Auditor report', site.domain));
-      if (site.auditorDeckUrl) parts.push(iconLinkButton(site.auditorDeckUrl, 'open_in_new', 'Auditor deck', site.domain));
-      return parts.join('');
-    }
-    case 'monitor':
-      // monitorReportUrl is currently always null → renders nothing. Graceful.
-      return site.monitorReportUrl
-        ? iconLinkButton(site.monitorReportUrl, 'open_in_new', 'axe Monitor report', site.domain)
-        : '';
-    default:
-      // 'siteimprove' or null → no annotation.
-      return '';
-  }
+/** The affordances that travel with a manual source: a team override's
+ *  rationale tooltip, or the Axe Auditor report and deck links. */
+function manualAffordances(site: Site, source: ManualSource, index: number): string {
+  if (source === 'team') return rationaleTooltip(site, index);
+  const parts: string[] = [];
+  if (site.auditorReportUrl)
+    parts.push(iconLinkButton(site.auditorReportUrl, 'link', 'Auditor report', site.domain));
+  if (site.auditorDeckUrl)
+    parts.push(iconLinkButton(site.auditorDeckUrl, 'open_in_new', 'Auditor deck', site.domain));
+  return parts.join('');
+}
+
+/** Manual source cell: who scored the site, plus that source's affordances. */
+function manualSourceCell(site: Site, source: ManualSource | null, index: number): string {
+  if (!source) return BLANK;
+  return `<div class="source-cell">${sourceChip(source)}${manualAffordances(site, source, index)}</div>`;
+}
+
+/** Automated source cell: which scanner ran, plus its report link when one exists. */
+function automatedSourceCell(site: Site, source: AutomatedSource | null): string {
+  if (!source) return BLANK;
+  // monitorReportUrl is currently always null → renders nothing. Graceful.
+  const link =
+    source === 'monitor' && site.monitorReportUrl
+      ? iconLinkButton(site.monitorReportUrl, 'open_in_new', 'axe Monitor report', site.domain)
+      : '';
+  return `<div class="source-cell">${sourceChip(source)}${link}</div>`;
 }
 
 function succinctRowHtml(site: Site, status: Status | 'unknown', index: number): string {
-  const { value, source } = officialScore(site);
-  // The color badge lives in its own (last) column; the Score column carries
-  // just the number; Source, Coverage, and Issues sit between; the Notes
-  // column carries the source affordances.
-  const badge = statusBadge(status);
-  const valueHtml = value === null ? '<span class="muted">—</span>' : formatScore(value);
-  const notes = notesCell(site, source, index);
+  const manual = manualScore(site);
+  const automated = automatedScore(site);
 
   return `
     <tr>
       <td><a class="external-link" href="${esc(safeHref(site.url))}" target="_blank" rel="noopener">${esc(site.domain)}${EXTERNAL_ICON}</a></td>
       <td>${esc(site.agency)}</td>
       <td>${dctCell(site)}</td>
-      <td class="num score-num">${valueHtml}</td>
-      <td>${sourceCell(source)}</td>
+      <td class="num score-num group-start">${manualScoreCell(manual)}</td>
+      <td>${manualSourceCell(site, manual.source, index)}</td>
+      <td class="num score-num group-start">${automated.value === null ? BLANK : formatScore(automated.value)}</td>
+      <td>${automatedSourceCell(site, automated.source)}</td>
       <td class="num">${coverageCell(site)}</td>
       <td class="num">${issuesCell(site)}</td>
-      <td><div class="notes-cell">${notes}</div></td>
-      <td>${badge}</td>
+      <td class="group-start">${statusBadge(status)}</td>
     </tr>
   `;
 }
@@ -508,7 +556,9 @@ function fullRowHtml(site: Site, status: Status | 'unknown', _index: number): st
     );
   }
 
-  const { source } = officialScore(site);
+  const manual = manualScore(site);
+  const automated = automatedScore(site);
+  const num = 'text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums';
 
   // Notes (overrideJustification / blocked_note) are intentionally NEVER rendered.
   return `
@@ -516,18 +566,22 @@ function fullRowHtml(site: Site, status: Status | 'unknown', _index: number): st
       <td><a class="external-link" href="${esc(safeHref(site.url))}" target="_blank" rel="noopener">${esc(site.domain)}${EXTERNAL_ICON}</a></td>
       <td>${esc(site.agency)}</td>
       <td>${dctCell(site)}</td>
-      <td class="num" style="text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums">${formatScore(site.axeMonitorScore)}</td>
-      <td class="num" style="text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums">${formatScore(site.siteImproveScore)}</td>
-      <td class="num num--auditor" style="text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--nys-color-text-weak)">${formatScore(site.auditorScore)}</td>
-      <td class="num num--team" style="text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums">${formatScore(site.teamScore)}</td>
-      <td class="num" style="text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums">${formatCount(site.axeMonitorPagesTested)}</td>
-      <td class="num" style="text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums">${formatCount(site.siteImprovePagesIndexed)}</td>
+      <td class="num score-num group-start" style="${num}">${manual.value === null ? BLANK : formatScore(manual.value)}</td>
+      <td>${manual.source ? sourceChip(manual.source) : BLANK}</td>
+      <td>${manual.date ? esc(formatMonth(manual.date)) : BLANK}</td>
+      <td class="num num--auditor" style="${num};color:var(--nys-color-text-weak)">${formatScore(site.auditorScore)}</td>
+      <td class="num num--team" style="${num}">${formatScore(site.teamScore)}</td>
+      <td class="num score-num group-start" style="${num}">${automated.value === null ? BLANK : formatScore(automated.value)}</td>
+      <td>${automated.source ? sourceChip(automated.source) : BLANK}</td>
+      <td class="num" style="${num}">${formatScore(site.axeMonitorScore)}</td>
+      <td class="num" style="${num}">${formatScore(site.siteImproveScore)}</td>
+      <td class="num" style="${num}">${formatCount(site.axeMonitorPagesTested)}</td>
+      <td class="num" style="${num}">${formatCount(site.siteImprovePagesIndexed)}</td>
       <td class="num">${issuesCell(site)}</td>
-      <td class="num" style="text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums">${formatCount(highIssues(site.axeMonitorIssues))}</td>
-      <td>${sourceCell(source)}</td>
-      <td>${statusBadge(status)}</td>
-      <td><div class="flag-cell">${flags.join(' ') || '<span class="muted">—</span>'}</div></td>
-      <td><div class="link-cell">${links.join(' ') || '<span class="muted">—</span>'}</div></td>
+      <td class="num" style="${num}">${formatCount(highIssues(site.axeMonitorIssues))}</td>
+      <td class="group-start">${statusBadge(status)}</td>
+      <td><div class="flag-cell">${flags.join(' ') || BLANK}</div></td>
+      <td><div class="link-cell">${links.join(' ') || BLANK}</div></td>
     </tr>
   `;
 }

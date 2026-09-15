@@ -33,13 +33,16 @@ wired. Regenerate real data with `npm run generate` (see below).
 ## Data pipeline
 
 ```
-[axe Monitor API]  [SiteImprove API]           data/manual-data.json
-        \               /                       (auditor scores, links, blocked)
-         \             /                                  |
-      scripts/generate.mjs  ── reads .env keys ───────────┘
+[axe Monitor API]  [SiteImprove API]     data/manual-data.json   data/dct-portfolios.json
+        \               /                (team/auditor scores,   (hand-maintained DCT
+         \             /                  dates, links, blocked)  portfolios)
+      scripts/generate.mjs  ── reads .env keys ──────┴──────────────────┘
          · normalize agency (axe Monitor taxonomy)
          · detect URL conflicts → flag
+         · resolve manual score (newest dated: team override vs. Axe Auditor)
+         · resolve automated score (axe Monitor, else SiteImprove)
          · merge manual layer (blocked_note NEVER shipped)
+         · stamp each site's DCT from data/dct-portfolios.json
                      |
               public/dashboard-data.json  ──►  committed → GitHub Pages
 ```
@@ -54,16 +57,30 @@ wired. Regenerate real data with `npm run generate` (see below).
 
 ### DCT portfolios
 
-Every agency is served by a Deputy Commissioner for Technology (DCT). The
-generator reads the public list at https://its.ny.gov/dcts on each run (cached
-to `data/dcts.json`), maps each portfolio's agency tokens to the dashboard's
-agency names through `data/dct-aliases.json`, and stamps every site with its
-`dct`. Agencies the page doesn't list are filled in from the hand-maintained
-`data/dct-portfolio-additions.json`; the page always wins on any overlap. The
-rollup chart groups by DCT portfolio by default, labeling each bar with the
+Every agency is served by a Deputy Commissioner for Technology (DCT). Portfolios
+are hand-maintained in `data/dct-portfolios.json` — the only source of DCT
+grouping. Each portfolio lists a `dct` name, an optional `label` for the chart,
+the dashboard `agencies` it owns (matched case-insensitively), and an optional
+`domains` list for per-site exceptions. An agency claimed by two portfolios goes
+to the first one in the file (logged); a `domains` entry beats the agency
+mapping; agencies that match no scanned site are logged and kept, so the file
+can name a member before its first scan. The public page at
+https://its.ny.gov/dcts is **not** scraped at build time — its markup drifted
+and produced wrong groupings. To edit a portfolio, change `agencies` (or
+`domains`) in `data/dct-portfolios.json`, then regenerate. A site's history
+always travels with it: moving an agency to a different portfolio moves that
+agency's whole trend series along with it, since history is grouped by each
+site's current portfolio.
+
+Review the file against the public page with `npm run generate:dcts`, which
+fetches https://its.ny.gov/dcts and prints a diff — DCTs on one side only, page
+tokens missing from the file, and file agencies not on the page — using
+`data/dct-aliases.json` to translate page tokens. It never writes; edit
+`data/dct-portfolios.json` by hand based on what it reports.
+
+The rollup chart groups by DCT portfolio by default, labeling each bar with the
 portfolio's agencies rather than the DCT's name. Agencies outside every
-portfolio show as **No DCT assigned**. Refresh the list alone with
-`npm run generate:dcts`.
+portfolio show as **No DCT assigned**.
 
 ### Portfolio deep links
 
@@ -147,7 +164,7 @@ Check what's set (booleans only, never values): `npm run generate:check-env`.
 npm run generate            # pull live data → public/dashboard-data.json + data/history/<month>.json
 npm run generate:refresh    # ignore cache, force a fresh pull
 npm run generate:offline    # rebuild from cache only, no network (never writes a snapshot)
-npm run generate:dcts       # refresh only the DCT list from its.ny.gov
+npm run generate:dcts       # print a diff of data/dct-portfolios.json against its.ny.gov/dcts (never writes)
 npm run generate -- --snapshot-month=2026-08   # record this pull as August's snapshot
 npm run generate -- --no-snapshot              # live pull without recording a monthly snapshot
 ```
@@ -191,11 +208,14 @@ cache only.
 ### `data/manual-data.json`
 
 Hand-edited by the team, keyed by bare domain. Fields per entry:
-`team_score`, `override_justification`, `auditor_score`, `auditor_date`,
-`auditor_report_url`, `auditor_deck_url`, `blocked`, `blocked_note`.
-**`blocked_note` is internal-only and is never surfaced in the UI** (stored for
-team rationale, stripped at generation time). `auditor_date` (`YYYY-MM` or a
-full date) places the audit on the trend chart in the month it was done.
+`team_score`, `team_date`, `override_justification`, `auditor_score`,
+`auditor_date`, `auditor_report_url`, `auditor_deck_url`, `blocked`,
+`blocked_note`. **`blocked_note` is internal-only and is never surfaced in the
+UI** (stored for team rationale, stripped at generation time). `team_date` and
+`auditor_date` (`YYYY-MM` or a full date) each place their score on the trend
+chart in the month it was set, and decide which one wins the site's manual
+score: the newest dated result between the two, with an undated team override
+yielding to any dated Auditor score (see "Scoring & status logic" below).
 
 ---
 
@@ -209,18 +229,28 @@ Single source of truth: [`src/status.ts`](./src/status.ts).
 | 🟡 Yellow | 41–79% |
 | 🟢 Green | 80–100% |
 
-- **Three signals shown side by side** (axe Monitor, SiteImprove, Axe Auditor) —
-  never blended into one number.
-- **`blocked = true` forces Red** regardless of score. The original automated
-  number still displays, so "scored 85% but blocked" is visible.
-- **Conflict badge:** if the same URL appears in both scanning tools, it's
-  flagged rather than averaged.
+Every site carries up to two scores, shown side by side and never blended:
 
-> **Status source:** a site's status color is driven by the **authoritative axe
-> Monitor score** when present — including when both tools scanned the site (a
-> conflict). SiteImprove is used only when axe Monitor has no score. Applied
-> uniformly across the agency chart, statewide summary, and site-table chip. See
-> `siteAutomatedScore()` in `src/status.ts` to change the rule.
+- **Manual** (`manualScore()`) — the newest dated result between the team
+  override (`team_score` + `team_date`) and the latest Axe Auditor score. An
+  undated team override yields to any dated Auditor score; if neither side is
+  dated, the team override wins. Only the latest Auditor score is displayed: a
+  hand-entered `auditor_score` in `manual-data.json` is kept only while its
+  `auditor_date` is at least as recent as the latest completed desktop run in
+  `data/auditor-runs.json`, otherwise the run replaces it (an undated manual
+  score counts as older).
+- **Automated** (`automatedScore()`) — axe Monitor, else SiteImprove. Pages
+  tested and open issues belong to this side.
+
+**Status is automated-only.** Red/yellow/green, the summary pie, the portfolio
+rollups, and the table badge all come from the automated score through the
+rubric above. Manual scores inform but do not color — a manual audit ages, so a
+nine-month-old result says little about a site today. A site with no automated
+score is **Not scored**, whatever its manual score. `blocked` no longer forces
+Red; it displays as a separate flag alongside whatever score(s) the site has.
+
+**Conflict badge:** if the same URL appears in both scanning tools, it's
+flagged rather than averaged.
 
 ## The 30% caveat
 
@@ -260,7 +290,7 @@ data/manual-data.json         hand-maintained manual layer (source)
 public/dashboard-data.json    generated, no-secrets dataset the client reads
 src/
   types.ts                    canonical data model
-  status.ts                   pure status/rollup logic (rubric, blocked, conflict)
+  status.ts                   pure status/rollup logic (manual/automated scores, rubric, conflict)
   tokens.ts                   status → NYSDS color token mapping (locks ECharts to rubric)
   data.ts / format.ts         data loading + formatting helpers
   methodology.ts              the "how to read this" dialog (30% caveat)

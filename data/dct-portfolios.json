@@ -1,0 +1,274 @@
+{
+  "_comment": "Hand-maintained DCT portfolios: which agencies each Deputy Commissioner for Technology owns. This file is the ONLY source of DCT grouping (the its.ny.gov/dcts page is no longer scraped at build time; `npm run generate:dcts` prints a diff against the page for review). Fields per portfolio: `dct` (the DCT's name, shown in the table and ?dct= links), `label` (optional chart label; defaults to the agency list), `agencies` (dashboard agency names, matched case-insensitively; an agency may appear in one portfolio only), `domains` (optional: individual site domains to place in this portfolio regardless of agency). `unassigned` is a reminder list of agencies with scanned sites that no portfolio claims; the build ignores it. Edit, then run `npm run generate:offline` (or wait for the monthly build). A site's history always travels with it: moving an agency here moves its whole trend series to the new portfolio.",
+  "portfolios": [
+    {
+      "dct": "Michael Allen",
+      "label": "DOL",
+      "agencies": [
+        "DOL"
+      ]
+    },
+    {
+      "dct": "Bryan Amedio",
+      "label": "Aging, Justice Center, OPWDD, CDD",
+      "agencies": [
+        "CDD",
+        "CJN",
+        "OPWDD",
+        "SOFA"
+      ]
+    },
+    {
+      "dct": "Brian Balle",
+      "label": "DCS, OER, PERB",
+      "agencies": [
+        "CS",
+        "OER",
+        "PERB"
+      ]
+    },
+    {
+      "dct": "Munish Batra",
+      "label": "SLA",
+      "agencies": [
+        "SLA"
+      ]
+    },
+    {
+      "dct": "Tim Carroll",
+      "label": "HCR",
+      "agencies": [
+        "DHCR"
+      ]
+    },
+    {
+      "dct": "Richard Cletus",
+      "label": "DTA, DTF",
+      "agencies": [
+        "DTA",
+        "DTF"
+      ]
+    },
+    {
+      "dct": "Thomas Coon",
+      "label": "Arts, WCB",
+      "agencies": [
+        "NYSCA",
+        "WCB"
+      ]
+    },
+    {
+      "dct": "Divya Dileep",
+      "label": "OCFS, CCF",
+      "agencies": [
+        "CC&F",
+        "OCFS"
+      ]
+    },
+    {
+      "dct": "R. Grace Dillon",
+      "label": "Gaming, DHR, OMIG, COELIG, DVS, FCB, CPC",
+      "agencies": [
+        "CPC",
+        "DHR",
+        "DVS",
+        "Ethics",
+        "Gaming",
+        "JCOPE",
+        "Lottery",
+        "New York State Financial Control Board",
+        "OMIG"
+      ]
+    },
+    {
+      "dct": "Michael Harrigan",
+      "label": "NYSP",
+      "agencies": [
+        "Division of State Police",
+        "DSP"
+      ]
+    },
+    {
+      "dct": "Michael John",
+      "label": "ABO, DOS",
+      "agencies": [
+        "ABO",
+        "DOS"
+      ]
+    },
+    {
+      "dct": "Michele Jones",
+      "label": "Ag & Markets, ESD, DPS",
+      "agencies": [
+        "Ag&Markets",
+        "DPS",
+        "ESD"
+      ]
+    },
+    {
+      "dct": "Moses Kamya",
+      "label": "OGS",
+      "agencies": [
+        "OGS"
+      ]
+    },
+    {
+      "dct": "Mark Kedik",
+      "label": "OTDA, LDSS",
+      "agencies": [
+        "LDSS",
+        "OTDA"
+      ]
+    },
+    {
+      "dct": "Elizabeth Lee",
+      "label": "DOB, Chamber",
+      "agencies": [
+        "DOB",
+        "Governor"
+      ]
+    },
+    {
+      "dct": "Arne Louison",
+      "label": "Parks, APA",
+      "agencies": [
+        "APA",
+        "Parks"
+      ]
+    },
+    {
+      "dct": "Manohar Mathan",
+      "label": "ITS",
+      "agencies": [
+        "ITS"
+      ]
+    },
+    {
+      "dct": "Elizabeth Moran",
+      "label": "Public Safety",
+      "agencies": [
+        "DOCS"
+      ]
+    },
+    {
+      "dct": "James Myran",
+      "label": "DOT, NYMTC",
+      "agencies": [
+        "DOT",
+        "NYMTC"
+      ]
+    },
+    {
+      "dct": "Amtul Nayeem",
+      "label": "OASAS, OMH",
+      "agencies": [
+        "OASAS",
+        "OMH"
+      ]
+    },
+    {
+      "dct": "Jeff Nuding",
+      "label": "DCJS, OPDV, OVS, SCOC, NYWC, DMNA, HIDTA",
+      "agencies": [
+        "DCJS",
+        "DMNA",
+        "HIDTA",
+        "NYWC",
+        "Office of Victim Services",
+        "OPDV",
+        "SCOC"
+      ]
+    },
+    {
+      "dct": "Christopher O'Connor",
+      "label": "DHSES",
+      "agencies": [
+        "DHSES"
+      ]
+    },
+    {
+      "dct": "Andrea Rohan",
+      "label": "DMV",
+      "agencies": [
+        "DMV"
+      ]
+    },
+    {
+      "dct": "Jon Sacks",
+      "label": "OCM",
+      "agencies": [
+        "OCM"
+      ]
+    },
+    {
+      "dct": "Praveen Setty",
+      "label": "HESC",
+      "agencies": [
+        "HESC"
+      ]
+    },
+    {
+      "dct": "Kathryn Shelton",
+      "label": "Emerging Services",
+      "agencies": [
+        "BFSA",
+        "CJC",
+        "Department of Financial Services",
+        "ECFSA",
+        "Elections",
+        "HRPT",
+        "Hudson River-Black River Regulating District",
+        "ILS",
+        "IOLA",
+        "LGPC",
+        "LIAFCU",
+        "LIR",
+        "MTA",
+        "MTABC",
+        "MTAPD",
+        "MVFCU",
+        "Nassau County Interim Finance Authority",
+        "NHT",
+        "NYCOURTS",
+        "NYPA",
+        "NYSED",
+        "NYSERDA",
+        "NYSIF",
+        "NYSTA",
+        "OIG",
+        "OSC",
+        "PANYNJ",
+        "RIOC",
+        "SFS"
+      ]
+    },
+    {
+      "dct": "Gaurav Upadhyay",
+      "label": "DEC, EFC, Hudson River Greenway",
+      "agencies": [
+        "DEC",
+        "Environmental Facilities Corporation",
+        "Hudson River Valley Greenway"
+      ]
+    },
+    {
+      "dct": "Ariel Vitello & Venkatesh Nattanmai",
+      "label": "DOH",
+      "agencies": [
+        "DOH"
+      ]
+    }
+  ],
+  "unassigned": [
+    "BPCA",
+    "DCB",
+    "Department of Law",
+    "JCPPSN",
+    "MTAIG",
+    "NYS Assembly",
+    "NYSBA",
+    "NYSBE",
+    "PCFB",
+    "VDC"
+  ]
+}
