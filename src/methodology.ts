@@ -19,32 +19,39 @@ function buildDialog(): HTMLDialogElement {
       </div>
       <div class="methodology-dialog__body">
         <h3>The traffic-light rubric</h3>
-        <p>The red / yellow / green color is this rubric applied to the official score (below):</p>
+        <p>The red / yellow / green color is this rubric applied to the automated score (below):</p>
         <ul class="methodology-dialog__rubric">
           <li><span class="dot dot--red"></span> <strong>Red</strong> — 0–40%</li>
           <li><span class="dot dot--yellow"></span> <strong>Yellow</strong> — 41–79%</li>
           <li><span class="dot dot--green"></span> <strong>Green</strong> — 80–100%</li>
         </ul>
 
-        <h3>The official score</h3>
+        <h3>Manual and automated scores</h3>
         <p>
-          Each site shows a single <strong>official score</strong>. When more than one source
-          has a number, the most authoritative one wins, in this order:
+          Each site shows two scores, side by side, never blended into one number: a
+          <strong>manual</strong> score from a person, and an <strong>automated</strong> score from
+          a scanner.
         </p>
         <ol class="methodology-dialog__chain">
-          <li><strong>Team score</strong> — a manual score set by the accessibility team, with a written justification. Overrides everything.</li>
-          <li><strong>Auditor score</strong> — from a comprehensive <em>manual</em> Axe Auditor test, when one has been done.</li>
-          <li><strong>axe Monitor</strong> — automated scan (Deque). Also our source for grouping sites by agency.</li>
-          <li><strong>SiteImprove</strong> — automated scan, our second source of coverage.</li>
-          <li>If none of the above exists, the site is <strong>Not scored</strong>.</li>
+          <li><strong>Manual score</strong> — the newest dated result between a <strong>team override</strong> (set by the accessibility team, with a written justification) and the latest <strong>Axe Auditor</strong> score (a comprehensive manual test). An undated team override yields to any dated Auditor score; when neither is dated, the team override wins. Only the latest Auditor score is shown here — earlier audits still appear on the trend chart.</li>
+          <li><strong>Automated score</strong> — <strong>axe Monitor</strong> (Deque), or <strong>SiteImprove</strong> when axe Monitor has no score for the site. axe Monitor is also our source for grouping sites by agency. Pages tested and open issues both come from this side.</li>
+          <li>If neither score exists, the site is <strong>Not scored</strong>.</li>
         </ol>
         <p>
-          The <strong>Source</strong> column names which of these supplied the score, and
-          <strong>Coverage</strong> is the number of pages an automated score rests on (pages
-          axe Monitor tested in its latest run, or pages in SiteImprove’s index — the two are not
-          comparable). The <strong>?full</strong> view shows every underlying source side by side;
-          the <strong>Notes</strong> column holds a rationale tooltip for a team override, or a link
-          to an auditor report.
+          The <strong>red / yellow / green color, the summary chart, and every rollup read only
+          the automated score</strong>, mapped through the rubric above — a manual score never
+          changes the color. A manual audit ages: a nine-month-old result says little about a
+          site today, so it informs the picture without setting it. A site with no automated
+          score reads as <strong>Not scored</strong>, whatever its manual score shows.
+        </p>
+        <p>
+          The <strong>Manual source</strong> column names what supplied the manual score — a team
+          override, with its justification, or a link to the Axe Auditor report — and the month
+          it’s from. The <strong>Automated source</strong> column names axe Monitor or
+          SiteImprove and carries <strong>Pages tested</strong> and <strong>Open issues</strong>:
+          the number of pages the score rests on (pages axe Monitor tested in its latest run, or
+          pages in SiteImprove’s index — the two are not comparable). The <strong>?full</strong>
+          view shows every underlying source side by side.
         </p>
 
         <h3>Open issues and severity</h3>
@@ -99,10 +106,12 @@ function buildDialog(): HTMLDialogElement {
         <p>
           Each agency is served by a <strong>Deputy Commissioner for Technology (DCT)</strong>.
           The rollup chart groups sites by DCT portfolio by default, labeling each bar with the
-          portfolio’s agencies as listed on
-          <a href="https://its.ny.gov/dcts" target="_blank" rel="noopener">its.ny.gov/dcts</a>,
-          which is re-read on every refresh. Agencies outside any portfolio (authorities, the
-          courts, the Legislature, and similar) appear as <strong>No DCT assigned</strong>.
+          portfolio’s agencies. Portfolios are maintained by the accessibility team in a
+          hand-edited file, checked periodically against
+          <a href="https://its.ny.gov/dcts" target="_blank" rel="noopener">its.ny.gov/dcts</a>
+          rather than read from that page automatically. Agencies outside any portfolio
+          (authorities, the courts, the Legislature, and similar) appear as
+          <strong>No DCT assigned</strong>.
         </p>
 
         <h3>Monthly trend</h3>

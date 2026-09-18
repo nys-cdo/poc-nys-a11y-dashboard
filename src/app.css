@@ -237,8 +237,13 @@ a {
 /* Confine the table's horizontal overflow to this container so the wide table
    scrolls sideways on its own — the page never gets a horizontal scrollbar. A
    scroll container's automatic min-width is 0, which stops the wide table from
-   forcing the flex column (and the page) wider than the viewport. */
+   forcing the flex column (and the page) wider than the viewport.
+   position: relative makes this the containing block for absolutely positioned
+   descendants — nys-badge's screen-reader-only span is one — so they're clipped
+   with the table instead of escaping to the page and giving it a sideways
+   scrollbar. */
 .table-scroll {
+  position: relative;
   overflow-x: auto;
   max-width: 100%;
 }
@@ -335,27 +340,50 @@ a {
   text-decoration: underline;
 }
 
-/* --- Succinct Score / Notes / Status columns --- */
-/* Score is a plain right-aligned number; the Notes column holds compact
-   icon-button affordances (report/deck links, rationale tooltip); the color
-   badge is the last column on its own. */
+/* --- Score / source / status columns --- */
+/* A score is a plain right-aligned number, with the month it was decided on a
+   muted second line for the manual side; a source cell pairs the source name
+   with its compact icon-button affordances (report/deck links, rationale
+   tooltip); the color badge is the last column on its own. */
 .score-num {
   font-weight: var(--nys-font-weight-semibold);
 }
-.notes-cell {
+.score-date {
+  display: block;
+  font-size: var(--nys-font-size-ui-xs);
+  font-weight: var(--nys-font-weight-regular);
+  color: var(--nys-color-text-weak);
+}
+.source-cell {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: var(--nys-space-50);
 }
 
-/* Keep the three trailing columns (Score, Notes, Status) snug so Domain and
-   Agency absorb the free width — otherwise the Notes column stretches and the
-   status badge gets squeezed into a wrapped blob. The 1%/nowrap pairing tells
-   the auto-layout table to shrink these columns to their content. */
+/* The two column groups. A site's manual score (a person's audit) and its
+   automated score (the monthly scanner) are never blended, so a band edge
+   marks where each group starts — manual at Manual score, automated at
+   Automated score, and the status column after them. The grouping is also
+   spelled out in the table caption, for people who never see the band. */
+#sites-nys-table th.group-start {
+  border-left: var(--nys-border-width-md, 2px) solid var(--nys-color-base);
+}
+#sites-nys-table td.group-start {
+  border-left: var(--nys-border-width-md, 2px) solid var(--nys-color-base-weak, #e4e4e2);
+}
+
+/* Keep every column after DCT snug so Domain and Agency absorb the free width
+   — otherwise the source columns stretch and the status badge gets squeezed
+   into a wrapped blob. The 1%/nowrap pairing tells the auto-layout table to
+   shrink these columns to their content. Only the cells are nowrap: header
+   labels ("Automated source") may break at their space, so a column is never
+   wider than its widest cell or its longest header word. */
 #sites-nys-table[data-mode='succinct'] th:nth-child(n + 4),
 #sites-nys-table[data-mode='succinct'] td:nth-child(n + 4) {
   width: 1%;
+}
+#sites-nys-table[data-mode='succinct'] td:nth-child(n + 4) {
   white-space: nowrap;
 }
 
@@ -586,11 +614,17 @@ a {
 }
 
 /* --- Source + Issues cells --- */
+/* The source name that sits under each score group. Manual (a person) carries
+   the heavier weight; automated (the scanner) stays regular, so the two groups
+   read apart without relying on color alone. */
 .source {
   white-space: nowrap;
 }
 .source--manual {
   font-weight: var(--nys-font-weight-semibold);
+}
+.source--automated {
+  font-weight: var(--nys-font-weight-regular);
 }
 /* The issues count is a real button (opens the profile dialog), styled as a
    link so the column still reads as numbers. */
@@ -627,9 +661,11 @@ a {
   color: var(--nys-color-text-weak);
   font-size: var(--nys-font-size-body-sm);
 }
+/* Four KPIs now (manual score, automated score, open issues, coverage), so the
+   row wraps to two columns rather than squeezing four narrow cards. */
 .site-detail__kpis {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
   gap: var(--nys-space-300);
   margin-top: var(--nys-space-400);
 }

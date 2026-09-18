@@ -1,14 +1,24 @@
 import { NO_DCT, type DashboardData, type Impact, type Site } from '../types';
 import {
+  automatedScore,
   highIssues,
   isMobileAudit,
   issuesPerPage,
-  officialScore,
-  officialStatus,
+  manualScore,
   scoreSourceLabel,
   siteCoverage,
+  siteStatus,
 } from '../status';
-import { esc, formatCount, formatScore, impactLabel, safeHref, statusIntent, statusShort } from '../format';
+import {
+  esc,
+  formatCount,
+  formatMonth,
+  formatScore,
+  impactLabel,
+  safeHref,
+  statusIntent,
+  statusShort,
+} from '../format';
 import { openRequestTest } from './requestTest';
 
 /**
@@ -112,8 +122,9 @@ function auditHistory(site: Site): string {
 
 function render(site: Site, data: DashboardData): string {
   const { rubric } = data.meta;
-  const { value, source } = officialScore(site);
-  const status = officialStatus(site, rubric);
+  const manual = manualScore(site);
+  const automated = automatedScore(site);
+  const status = siteStatus(site, rubric);
   const cov = siteCoverage(site);
   const c = site.axeMonitorIssues;
   const high = highIssues(c);
@@ -131,12 +142,21 @@ function render(site: Site, data: DashboardData): string {
       </div>
       <div class="methodology-dialog__body">
         <div class="site-detail__kpis">
+          <div class="kpi kpi--neutral">
+            <p class="kpi__label">Manual score</p>
+            <p class="kpi__value">${manual.value === null ? '—' : formatScore(manual.value)}</p>
+            <p class="kpi__sub">
+              <span class="kpi__sub-lead">${esc(manual.source ? scoreSourceLabel(manual.source) : 'No manual score')}</span>
+              ${manual.date ? esc(formatMonth(manual.date)) : ''}
+            </p>
+          </div>
           <div class="kpi kpi--${status === 'unknown' ? 'neutral' : status}">
-            <p class="kpi__label">Official score</p>
-            <p class="kpi__value">${value === null ? '—' : formatScore(value)}</p>
+            <p class="kpi__label">Automated score</p>
+            <p class="kpi__value">${automated.value === null ? '—' : formatScore(automated.value)}</p>
             <p class="kpi__sub">
               <nys-badge size="sm" strong intent="${statusIntent(status)}" label="${statusShort(status)}" prefixIcon></nys-badge>
-              <span class="kpi__sub-lead">${esc(scoreSourceLabel(source))}</span>
+              <span class="kpi__sub-lead">${esc(automated.source ? scoreSourceLabel(automated.source) : 'No automated score')}</span>
+              Status reflects the automated score.
             </p>
           </div>
           <div class="kpi kpi--neutral">

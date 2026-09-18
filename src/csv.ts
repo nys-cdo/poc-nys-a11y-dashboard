@@ -5,7 +5,7 @@
  * column, independent of the current view or filters.
  */
 import { NO_DCT, type DashboardData } from './types';
-import { issuesPerPage, officialScore, officialStatus, scoreSourceLabel } from './status';
+import { automatedScore, issuesPerPage, manualScore, scoreSourceName, siteStatus } from './status';
 import { statusShort } from './format';
 
 /** Quote a value only when it contains a comma, quote, or newline (RFC 4180). */
@@ -22,8 +22,11 @@ export function buildSitesCsv(data: DashboardData): string {
     'URL',
     'Agency',
     'DCT',
-    'Official score',
-    'Score source',
+    'Manual score',
+    'Manual source',
+    'Manual date',
+    'Automated score',
+    'Automated source',
     'Status',
     'Axe Monitor (automated)',
     'SiteImprove (automated)',
@@ -31,6 +34,7 @@ export function buildSitesCsv(data: DashboardData): string {
     'Auditor date',
     'Auditor runs',
     'Team (manual)',
+    'Team date',
     'Pages tested (axe Monitor)',
     'Pages indexed (SiteImprove)',
     'Open issues (axe Monitor)',
@@ -49,16 +53,20 @@ export function buildSitesCsv(data: DashboardData): string {
   const rows = [...data.sites]
     .sort((a, b) => a.domain.localeCompare(b.domain))
     .map((s) => {
-      const { value, source } = officialScore(s);
-      const status = officialStatus(s, rubric);
+      const manual = manualScore(s);
+      const automated = automatedScore(s);
+      const status = siteStatus(s, rubric);
       const c = s.axeMonitorIssues;
       return [
         s.domain,
         s.url,
         s.agency,
         s.dct ?? NO_DCT,
-        value,
-        source ? scoreSourceLabel(source) : null,
+        manual.value,
+        manual.source ? scoreSourceName(manual.source) : null,
+        manual.date,
+        automated.value,
+        automated.source ? scoreSourceName(automated.source) : null,
         statusShort(status),
         s.axeMonitorScore,
         s.siteImproveScore,
@@ -66,6 +74,7 @@ export function buildSitesCsv(data: DashboardData): string {
         s.auditorDate,
         s.auditorRuns.length,
         s.teamScore,
+        s.teamDate,
         s.axeMonitorPagesTested,
         s.siteImprovePagesIndexed,
         c?.total ?? null,

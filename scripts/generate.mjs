@@ -42,9 +42,8 @@ const ENV_PATH = join(ROOT, '.env');
 const MANUAL_DATA_PATH = join(ROOT, 'data', 'manual-data.json');
 const EXCLUDE_LIST_PATH = join(ROOT, 'data', 'exclude_list.json');
 const AGENCY_OVERRIDES_PATH = join(ROOT, 'data', 'agency-overrides.json');
-const DCTS_PATH = join(ROOT, 'data', 'dcts.json');
+const DCT_PORTFOLIOS_PATH = join(ROOT, 'data', 'dct-portfolios.json');
 const DCT_ALIASES_PATH = join(ROOT, 'data', 'dct-aliases.json');
-const DCT_ADDITIONS_PATH = join(ROOT, 'data', 'dct-portfolio-additions.json');
 const AUDITOR_RUNS_PATH = join(ROOT, 'data', 'auditor-runs.json');
 const AUDITOR_CASE_MAP_PATH = join(ROOT, 'data', 'auditor-case-map.json');
 const AUDITOR_RUN_URL = 'https://nysits-axeauditor.dequecloud.com/test-run/';
@@ -778,6 +777,11 @@ function normalizeSiScore(value) {
  * IMPORTANT: `flag_rating` and `blocked_note` are internal-only and MUST NOT be
  * copied into the output — that stripping happens in `buildSites`.
  */
+/** Accept "YYYY-MM-DD" or "YYYY-MM"; anything else is treated as unset. */
+function isoMonthOrDate(value) {
+  return /^\d{4}-\d{2}(-\d{2})?$/.test(String(value ?? '')) ? value : null;
+}
+
 function loadManualData() {
   if (!existsSync(MANUAL_DATA_PATH)) {
     console.warn('[manual] data/manual-data.json not found — no manual layer will be merged.');
@@ -971,6 +975,7 @@ function buildSites(axeRecords, siteImproveRecords, manualData, auditorRuns = ne
         axeMonitorTopRules: null,
         axeMonitorIssuesExamined: null,
         teamScore: null,
+        teamDate: null,
         overrideJustification: null,
         auditorScore: null,
         auditorDate: null,
@@ -1039,12 +1044,13 @@ function buildSites(axeRecords, siteImproveRecords, manualData, auditorRuns = ne
     const domain = domainFromUrl(rawDomain) || rawDomain;
     const site = getSite(domain, manual.url);
     site.teamScore = manual.team_score ?? null;
+    // When the team's override was decided. A dated override competes with the
+    // Axe Auditor score on recency (newest wins, see src/status.ts
+    // `manualScore`); an undated one yields to any dated Auditor result.
+    site.teamDate = isoMonthOrDate(manual.team_date);
     site.overrideJustification = manual.override_justification ?? null;
     site.auditorScore = manual.auditor_score ?? null;
-    // Accept "YYYY-MM-DD" or "YYYY-MM"; anything else is treated as unset.
-    site.auditorDate = /^\d{4}-\d{2}(-\d{2})?$/.test(String(manual.auditor_date ?? ''))
-      ? manual.auditor_date
-      : null;
+    site.auditorDate = isoMonthOrDate(manual.auditor_date);
     site.auditorReportUrl = manual.auditor_report_url ?? null;
     site.auditorDeckUrl = manual.auditor_deck_url ?? null;
     site.blocked = !!manual.blocked;
@@ -1152,6 +1158,7 @@ function loadAuditorRuns() {
 function applyAuditorRuns(sites, runsByDomain, getSite) {
   let attached = 0;
   let filled = 0;
+  let superseded = 0;
   for (const [domain, runs] of runsByDomain) {
     const site = getSite(domain, `https://${domain}/`);
     site.auditorRuns = runs;
@@ -1160,22 +1167,154 @@ function applyAuditorRuns(sites, runsByDomain, getSite) {
     // mobile-web run audits a different asset and only fills in when no
     // desktop run exists.
     const latest = runs.filter((r) => !isMobileAssetType(r.assetType)).at(-1) ?? runs.at(-1);
-    if (site.auditorScore === null) {
+    // The NEWEST dated Auditor result wins, wherever it came from: a
+    // hand-entered manual-data.json score is kept only while it is at least as
+    // recent as the latest run (an undated one is treated as older). Only the
+    // latest score is ever displayed; the full run list stays in auditorRuns.
+    const manualIsCurrent =
+      site.auditorScore !== null && site.auditorDate !== null && site.auditorDate >= latest.date.slice(0, site.auditorDate.length);
+    if (!manualIsCurrent) {
+      if (site.auditorScore !== null) superseded += 1;
+      else filled += 1;
       site.auditorScore = latest.score;
-      filled += 1;
+      site.auditorDate = latest.date;
+      site.auditorReportUrl = latest.reportUrl;
     }
     if (!site.auditorReportUrl) site.auditorReportUrl = latest.reportUrl;
-    if (!site.auditorDate) site.auditorDate = latest.date;
   }
-  console.log(`[auditor] run history attached to ${attached} site(s); auditor score filled for ${filled} from runs.`);
+  console.log(
+    `[auditor] run history attached to ${attached} site(s); auditor score filled for ${filled} from runs, ` +
+      `${superseded} older manual-data score(s) replaced by a newer run.`,
+  );
 }
 
 // ------------------------------------------------------------------------
 // 4b. Deputy Commissioners for Technology (DCTs)
 //     Each DCT owns a portfolio of agencies. The dashboard groups sites by
-//     DCT (default chart view, table column + filter). The list is PUBLIC on
-//     its.ny.gov and is scraped on each run so it never drifts from the page.
+//     DCT (default chart view, table column + filter). The portfolios are
+//     HAND-MAINTAINED in data/dct-portfolios.json — the public page at
+//     its.ny.gov/dcts is no longer scraped at build time (its markup drifted
+//     and produced wrong groupings). `npm run generate:dcts` fetches the page
+//     and prints a diff against the file for review; it never writes.
 // ------------------------------------------------------------------------
+
+/**
+ * Load `data/dct-portfolios.json` → `[{ name, label, agencies, domains }]`
+ * in file order. Tolerant of hand edits: rows without a `dct` name are
+ * skipped, duplicate names are merged with a warning, and `label` falls back
+ * to the agency list at display time (see src/status.ts `dctLabel`).
+ */
+function loadDctPortfolios() {
+  if (!existsSync(DCT_PORTFOLIOS_PATH)) {
+    console.warn('[dct] data/dct-portfolios.json not found — no DCT grouping this run.');
+    return [];
+  }
+  let parsed;
+  try {
+    parsed = JSON.parse(readFileSync(DCT_PORTFOLIOS_PATH, 'utf8'));
+  } catch (err) {
+    console.warn(`[dct] could not parse data/dct-portfolios.json — no DCT grouping (${err.message}).`);
+    return [];
+  }
+  const rows = Array.isArray(parsed?.portfolios) ? parsed.portfolios : [];
+  const byName = new Map();
+  for (const row of rows) {
+    if (!row || typeof row !== 'object') continue;
+    const name = typeof row.dct === 'string' ? row.dct.trim() : '';
+    if (!name) {
+      console.warn('[dct] portfolio row without a `dct` name skipped.');
+      continue;
+    }
+    const strings = (list) => (Array.isArray(list) ? list : []).map((v) => String(v).trim()).filter(Boolean);
+    const entry = byName.get(name) ?? { name, label: null, agencies: [], domains: [] };
+    if (byName.has(name)) console.warn(`[dct] "${name}" appears twice in dct-portfolios.json — rows merged.`);
+    if (typeof row.label === 'string' && row.label.trim()) entry.label = row.label.trim();
+    entry.agencies.push(...strings(row.agencies));
+    entry.domains.push(...strings(row.domains).map((d) => domainFromUrl(d) || d));
+    byName.set(name, entry);
+  }
+  const dcts = [...byName.values()];
+  console.log(`[dct] ${dcts.length} portfolios loaded from data/dct-portfolios.json`);
+
+  // The `unassigned` list is a reminder for the team, not an input — but an
+  // agency listed there AND in a portfolio is a stale reminder worth flagging.
+  const claimed = new Set(dcts.flatMap((d) => d.agencies.map((a) => a.toLowerCase())));
+  const stale = (Array.isArray(parsed?.unassigned) ? parsed.unassigned : [])
+    .map(String)
+    .filter((a) => claimed.has(a.toLowerCase()));
+  if (stale.length) {
+    console.log(`[dct] listed under "unassigned" but now in a portfolio (remove from unassigned): ${stale.join(', ')}`);
+  }
+  return dcts;
+}
+
+/**
+ * Build the DCT lookup from the portfolio file:
+ *  - `byAgency`: agency name (lowercased) → DCT name. An agency claimed by two
+ *    portfolios goes to the FIRST one in the file (logged).
+ *  - `byDomain`: site domain → DCT name, for per-site exceptions. A domain
+ *    entry beats the agency mapping.
+ * Portfolio agencies matching no scanned site are logged (a typo, or an
+ * agency with nothing scanned yet) but kept, so the file can name a member
+ * before its first scan.
+ */
+function buildDctIndex(dcts, knownAgencies) {
+  const known = new Map([...knownAgencies].map((a) => [a.toLowerCase(), a]));
+  const byAgency = new Map();
+  const byDomain = new Map();
+  const contested = [];
+  const noSites = [];
+  for (const dct of dcts) {
+    for (const name of dct.agencies) {
+      const key = name.toLowerCase();
+      const existing = byAgency.get(key);
+      if (existing && existing !== dct.name) {
+        contested.push(`${name}: ${existing} vs ${dct.name}`);
+        continue;
+      }
+      byAgency.set(key, dct.name);
+      if (!known.has(key)) noSites.push(`${name} (${dct.name})`);
+    }
+    for (const domain of dct.domains) {
+      const existing = byDomain.get(domain);
+      if (existing && existing !== dct.name) {
+        contested.push(`${domain}: ${existing} vs ${dct.name}`);
+        continue;
+      }
+      byDomain.set(domain, dct.name);
+    }
+  }
+  if (contested.length) {
+    console.warn(`[dct] claimed by two portfolios in dct-portfolios.json (first wins): ${contested.join('; ')}`);
+  }
+  if (noSites.length) {
+    console.log(`[dct] ${noSites.length} portfolio agency(ies) match no scanned site: ${noSites.join(', ')}`);
+  }
+  return {
+    byAgency,
+    byDomain,
+    /** DCT name for a site, or null when no portfolio covers it. */
+    resolve(agency, domain) {
+      return byDomain.get(domain) ?? byAgency.get(String(agency).toLowerCase()) ?? null;
+    },
+  };
+}
+
+/** Set `site.dct` on every site (null = no portfolio covers it). */
+function applyDcts(sites, dctIndex) {
+  let assigned = 0;
+  const uncovered = new Set();
+  for (const site of sites) {
+    const dct = dctIndex.resolve(site.agency, site.domain);
+    site.dct = dct;
+    if (dct) assigned += 1;
+    else uncovered.add(site.agency);
+  }
+  console.log(
+    `[dct] ${assigned}/${sites.length} sites assigned to a DCT; ` +
+      `${uncovered.size} agency bucket(s) have no DCT: ${[...uncovered].sort().join(', ')}`,
+  );
+}
 
 /** Decode the handful of HTML entities the DCT page uses, then strip tags. */
 function htmlToText(fragment) {
@@ -1190,11 +1329,11 @@ function htmlToText(fragment) {
 }
 
 /**
- * Parse the "Name | Agencies Supported" table on the DCT page into
+ * Parse the "Name | Agencies Supported" table on the public DCT page into
  * `[{ name, agencies: [token, …] }]`. Titles ("DCT:", "Acting DCT:") are
  * stripped from names; two DCTs sharing one row ("A | DCT: B") become
- * "A & B". Agency tokens are the page's own comma-separated abbreviations,
- * kept verbatim — they are the chart labels.
+ * "A & B". Agency tokens are the page's own comma-separated abbreviations.
+ * Used only by the `--dcts-only` review command.
  */
 function parseDctTable(html) {
   const tables = String(html).match(/<table[\s\S]*?<\/table>/gi) ?? [];
@@ -1218,48 +1357,6 @@ function parseDctTable(html) {
   return out;
 }
 
-/**
- * Fetch the DCT list from its.ny.gov and cache it to `data/dcts.json` (which
- * is committed, so `--offline` runs and the trend backfill work without the
- * page). Falls back to that file when the page is unreachable or its markup
- * no longer parses, with a warning — the last good list is better than none.
- */
-async function fetchDcts() {
-  let dcts = [];
-  if (!CACHE_OFFLINE) {
-    try {
-      const res = await fetch(DCT_URL, {
-        headers: { Accept: 'text/html', 'User-Agent': 'nys-a11y-dashboard-generator' },
-      });
-      if (!res.ok) throw new Error(`${res.status} ${res.statusText}`);
-      dcts = parseDctTable(await res.text());
-      if (dcts.length === 0) throw new Error('no DCT table found in the page markup');
-      mkdirSync(dirname(DCTS_PATH), { recursive: true });
-      writeFileSync(
-        DCTS_PATH,
-        JSON.stringify({ sourceUrl: DCT_URL, fetchedAt: new Date().toISOString(), dcts }, null, 2) + '\n',
-        'utf8',
-      );
-      console.log(`[dct] ${dcts.length} DCTs scraped from ${DCT_URL} → data/dcts.json`);
-      return dcts;
-    } catch (err) {
-      console.warn(`[dct] could not scrape ${DCT_URL} (${err.message}); using data/dcts.json`);
-    }
-  }
-  if (existsSync(DCTS_PATH)) {
-    try {
-      const parsed = JSON.parse(readFileSync(DCTS_PATH, 'utf8'));
-      dcts = Array.isArray(parsed?.dcts) ? parsed.dcts : [];
-      console.log(`[dct] ${dcts.length} DCTs loaded from data/dcts.json (fetched ${parsed.fetchedAt ?? 'unknown'})`);
-    } catch (err) {
-      console.warn(`[dct] could not parse data/dcts.json — no DCT grouping (${err.message}).`);
-    }
-  } else {
-    console.warn('[dct] data/dcts.json not found — no DCT grouping this run.');
-  }
-  return dcts;
-}
-
 /** `{ token → [extra dashboard agency names] }` from data/dct-aliases.json. */
 function loadDctAliases() {
   if (!existsSync(DCT_ALIASES_PATH)) return {};
@@ -1273,121 +1370,64 @@ function loadDctAliases() {
 }
 
 /**
- * `{ DCT name → [dashboard agency names] }` from data/dct-portfolio-additions.json:
- * portfolio members the public page doesn't list, gathered from the DCTs.
+ * Review helper (`npm run generate:dcts`): fetch the public DCT page and print
+ * how it differs from data/dct-portfolios.json — DCTs only on one side, and
+ * per DCT the page tokens the file lacks and the file agencies the page lacks.
+ * Page tokens are compared through data/dct-aliases.json (token → dashboard
+ * names). Nothing is written; the file stays the source of truth.
  */
-function loadDctAdditions() {
-  if (!existsSync(DCT_ADDITIONS_PATH)) return {};
+async function checkDctPortfoliosAgainstPage(dcts) {
+  let page;
   try {
-    const parsed = JSON.parse(readFileSync(DCT_ADDITIONS_PATH, 'utf8'));
-    return parsed?.additions && typeof parsed.additions === 'object' ? parsed.additions : {};
+    const res = await fetch(DCT_URL, {
+      headers: { Accept: 'text/html', 'User-Agent': 'nys-a11y-dashboard-generator' },
+    });
+    if (!res.ok) throw new Error(`${res.status} ${res.statusText}`);
+    page = parseDctTable(await res.text());
+    if (page.length === 0) throw new Error('no DCT table found in the page markup');
   } catch (err) {
-    console.warn(`[dct] could not parse dct-portfolio-additions.json — ignoring it (${err.message}).`);
-    return {};
+    console.error(`[dct] could not read ${DCT_URL} (${err.message}); nothing to compare.`);
+    process.exitCode = 1;
+    return;
   }
-}
+  const aliases = loadDctAliases();
+  const lower = (list) => new Set(list.map((v) => String(v).toLowerCase()));
+  const fileByName = new Map(dcts.map((d) => [d.name.toLowerCase(), d]));
+  const pageByName = new Map(page.map((d) => [d.name.toLowerCase(), d]));
+  const lines = [];
 
-/**
- * Build `agency name (lowercased) → DCT name` in two passes.
- *
- *  1. The public page. A page token matches a dashboard agency of the same
- *     name (case-insensitive) plus every extra name listed for it in
- *     dct-aliases.json. Logs tokens that match no site (portfolio agencies
- *     with nothing scanned yet) and any agency two DCTs both claim (first DCT
- *     on the page wins).
- *  2. Our additions (dct-portfolio-additions.json) fill in agencies the page
- *     left out. The page always wins: an agency it already assigned is never
- *     moved, and the conflict is logged so the two lists can be reconciled.
- *     An additions entry for a DCT no longer on the page is logged and
- *     ignored rather than inventing a portfolio.
- */
-function buildDctIndex(dcts, aliases, additions, knownAgencies) {
-  const known = new Map([...knownAgencies].map((a) => [a.toLowerCase(), a]));
-  const index = new Map(); // agency lower → dct name
-  const unmatchedTokens = [];
-  const contested = [];
-
-  // Pass 1 — the public page.
-  for (const dct of dcts) {
-    for (const token of dct.agencies) {
+  for (const d of page) {
+    if (!fileByName.has(d.name.toLowerCase())) lines.push(`+ page has a DCT the file lacks: ${d.name} (${d.agencies.join(', ')})`);
+  }
+  for (const d of dcts) {
+    if (!pageByName.has(d.name.toLowerCase())) lines.push(`- file has a DCT the page lacks: ${d.name}`);
+  }
+  for (const d of page) {
+    const ours = fileByName.get(d.name.toLowerCase());
+    if (!ours) continue;
+    const fileAgencies = lower(ours.agencies);
+    const covered = new Set();
+    const missing = [];
+    for (const token of d.agencies) {
       const names = [token, ...(Array.isArray(aliases[token]) ? aliases[token] : [])];
-      let hit = false;
-      for (const name of names) {
-        const key = String(name).toLowerCase();
-        if (!known.has(key)) continue;
-        hit = true;
-        const existing = index.get(key);
-        if (existing && existing !== dct.name) {
-          contested.push(`${known.get(key)}: ${existing} vs ${dct.name}`);
-          continue;
-        }
-        index.set(key, dct.name);
-      }
-      if (!hit) unmatchedTokens.push(`${token} (${dct.name})`);
+      const hits = names.filter((n) => fileAgencies.has(n.toLowerCase()));
+      if (hits.length) hits.forEach((n) => covered.add(n.toLowerCase()));
+      // A token that is only the portfolio's label ("Emerging Services") names
+      // the group, not an agency.
+      else if (!(ours.label && token.toLowerCase() === ours.label.toLowerCase())) missing.push(token);
     }
-  }
-  if (unmatchedTokens.length) {
-    console.log(
-      `[dct] ${unmatchedTokens.length} portfolio agency token(s) match no scanned site ` +
-        `(add an alias in data/dct-aliases.json if the name differs): ${unmatchedTokens.join(', ')}`,
-    );
-  }
-  if (contested.length) {
-    console.warn(`[dct] agency claimed by two DCTs on the page (first wins): ${contested.join('; ')}`);
+    const extra = ours.agencies.filter((a) => !covered.has(a.toLowerCase()));
+    if (missing.length) lines.push(`  ${d.name}: page lists ${missing.join(', ')} — not in the file`);
+    if (extra.length) lines.push(`  ${d.name}: file lists ${extra.join(', ')} — not on the page (fine if added on purpose)`);
   }
 
-  // Pass 2 — our additions, page wins on any overlap.
-  const pageDcts = new Set(dcts.map((d) => d.name));
-  const overridden = [];
-  const noSites = [];
-  let added = 0;
-  for (const [dctName, agencies] of Object.entries(additions)) {
-    if (!pageDcts.has(dctName)) {
-      console.warn(
-        `[dct] additions for "${dctName}" ignored — no DCT of that name on ${DCT_URL} ` +
-          '(update the key in data/dct-portfolio-additions.json).',
-      );
-      continue;
-    }
-    for (const name of Array.isArray(agencies) ? agencies : []) {
-      const key = String(name).toLowerCase();
-      if (!known.has(key)) {
-        noSites.push(String(name));
-        continue;
-      }
-      const existing = index.get(key);
-      if (existing && existing !== dctName) {
-        overridden.push(`${known.get(key)}: page says ${existing}, additions say ${dctName}`);
-        continue;
-      }
-      if (!existing) added += 1;
-      index.set(key, dctName);
-    }
+  console.log(`[dct] ${page.length} DCTs on ${DCT_URL}; ${dcts.length} portfolios in data/dct-portfolios.json`);
+  if (lines.length === 0) {
+    console.log('[dct] the file matches the page.');
+    return;
   }
-  if (added) console.log(`[dct] ${added} agency(ies) assigned from data/dct-portfolio-additions.json.`);
-  if (noSites.length) {
-    console.log(`[dct] ${noSites.length} addition(s) match no scanned site yet: ${noSites.join(', ')}`);
-  }
-  if (overridden.length) {
-    console.warn(`[dct] additions contradict the page (page wins): ${overridden.join('; ')}`);
-  }
-  return index;
-}
-
-/** Set `site.dct` on every site (null = no DCT covers its agency). */
-function applyDcts(sites, dctIndex) {
-  let assigned = 0;
-  const uncovered = new Set();
-  for (const site of sites) {
-    const dct = dctIndex.get(String(site.agency).toLowerCase()) ?? null;
-    site.dct = dct;
-    if (dct) assigned += 1;
-    else uncovered.add(site.agency);
-  }
-  console.log(
-    `[dct] ${assigned}/${sites.length} sites assigned to a DCT; ` +
-      `${uncovered.size} agency bucket(s) have no DCT: ${[...uncovered].sort().join(', ')}`,
-  );
+  console.log(`[dct] ${lines.length} difference(s) — review and edit data/dct-portfolios.json by hand if warranted:`);
+  for (const line of lines) console.log(line);
 }
 
 // ------------------------------------------------------------------------
@@ -1574,7 +1614,7 @@ function compileHistory(currentSites, dctIndex, manualData, isExcluded) {
     return {
       domain: row.domain,
       agency,
-      dct: dctIndex.get(String(agency).toLowerCase()) ?? null,
+      dct: dctIndex.resolve(agency, row.domain),
       automated: row.automated,
       issues: row.issues,
       audits,
@@ -1641,19 +1681,16 @@ async function main() {
     return;
   }
 
-  // Refresh only the DCT list (no API pull): `npm run generate:dcts`.
+  // Compare data/dct-portfolios.json with the public DCT page (no API pull,
+  // nothing written): `npm run generate:dcts`.
   if (CLI.has('--dcts-only')) {
-    await fetchDcts();
+    await checkDctPortfoliosAgainstPage(loadDctPortfolios());
     return;
   }
 
   // Fetch both sources. Each guards its own missing-credential case and
   // returns [] rather than throwing, so dev runs never crash (PRD §9).
-  const [axeRecords, siteImproveRecords, dcts] = await Promise.all([
-    fetchAxeMonitor(env),
-    fetchSiteImprove(env),
-    fetchDcts(),
-  ]);
+  const [axeRecords, siteImproveRecords] = await Promise.all([fetchAxeMonitor(env), fetchSiteImprove(env)]);
 
   // Guard: both sources empty. Don't clobber good sample/committed data with
   // an empty file. If no output exists yet, we still write an empty dataset
@@ -1694,13 +1731,10 @@ async function main() {
     );
   }
 
-  // Group by DCT: map each site's agency to the DCT whose portfolio covers it.
-  const dctIndex = buildDctIndex(
-    dcts,
-    loadDctAliases(),
-    loadDctAdditions(),
-    new Set(sites.map((s) => s.agency)),
-  );
+  // Group by DCT: the hand-maintained portfolio file maps each site's agency
+  // (or, by exception, its domain) to the DCT whose portfolio covers it.
+  const dcts = loadDctPortfolios();
+  const dctIndex = buildDctIndex(dcts, new Set(sites.map((s) => s.agency)));
   applyDcts(sites, dctIndex);
 
   // An --offline run re-serves cached responses, so its data is no fresher
@@ -1744,7 +1778,7 @@ async function main() {
         green: [80, 100],
       },
       sources: ['axe Monitor', 'SiteImprove', 'Axe Auditor (manual)'],
-      dcts: dcts.map((d) => ({ name: d.name, agencies: d.agencies })),
+      dcts: dcts.map((d) => ({ name: d.name, label: d.label, agencies: d.agencies })),
     },
     sites,
     history,
