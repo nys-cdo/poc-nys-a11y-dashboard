@@ -38,7 +38,7 @@ import { openSiteDetail } from './siteDetail';
  * Two modes:
  *
  *  - 'succinct' (default): Domain | Agency | DCT | Manual score | Manual source |
- *    Automated score | Automated source | Pages tested | Open issues | Status.
+ *    Automated score | Automated source | Automated pages | Automated issues | Status.
  *    The manual source cell carries that source's affordances (a team rationale
  *    tooltip, the Auditor report/deck links).
  *  - 'full' (the `?full` advanced view): the same two groups with every raw
@@ -329,8 +329,8 @@ function caption(mode: TableMode): string {
       : 'manual score and manual source';
   const automatedCols =
     mode === 'full'
-      ? 'automated score, automated source, axe Monitor, SiteImprove, pages tested, pages indexed, open issues, and critical plus serious'
-      : 'automated score, automated source, pages tested, and open issues';
+      ? 'automated score, automated source, axe Monitor, SiteImprove, Monitor pages, SiteImprove pages, Monitor issues, and critical plus serious'
+      : 'automated score, automated source, automated pages, and automated issues';
   const lead =
     mode === 'full'
       ? 'All scanned sites with agency, DCT, every manual and automated signal, status, flags, and report links.'
@@ -404,6 +404,13 @@ function caveatLine(mode: TableMode, coveragePct: number): string {
     </p>`;
 }
 
+/**
+ * Header labels are plain text on purpose. nys-table's sortable mode copies
+ * each th's textContent into the sort button's visible label, so a
+ * visually-hidden qualifier here would render in full (and, with nowrap,
+ * widen the column to fit it). The manual/automated grouping is carried by
+ * the column names themselves and spelled out in the caption.
+ */
 function headerCells(mode: TableMode): string {
   if (mode === 'full') {
     return `
@@ -413,17 +420,17 @@ function headerCells(mode: TableMode): string {
       <th scope="col" class="group-start" style="text-align:right">Manual score</th>
       <th scope="col">Manual source</th>
       <th scope="col">Manual date</th>
-      <th scope="col" style="text-align:right">Axe Auditor<span class="visually-hidden"> (manual)</span></th>
-      <th scope="col" style="text-align:right">Team override<span class="visually-hidden"> (manual)</span></th>
+      <th scope="col" style="text-align:right">Axe Auditor</th>
+      <th scope="col" style="text-align:right">Team override</th>
       <th scope="col" class="group-start" style="text-align:right">Automated score</th>
       <th scope="col">Automated source</th>
-      <th scope="col" style="text-align:right">axe Monitor<span class="visually-hidden"> (automated)</span></th>
-      <th scope="col" style="text-align:right">SiteImprove<span class="visually-hidden"> (automated)</span></th>
-      <th scope="col" style="text-align:right">Pages tested<span class="visually-hidden"> (axe Monitor)</span></th>
-      <th scope="col" style="text-align:right">Pages indexed<span class="visually-hidden"> (SiteImprove)</span></th>
-      <th scope="col" style="text-align:right">Open issues<span class="visually-hidden"> (axe Monitor)</span></th>
+      <th scope="col" style="text-align:right">axe Monitor</th>
+      <th scope="col" style="text-align:right">SiteImprove</th>
+      <th scope="col" style="text-align:right">Monitor pages</th>
+      <th scope="col" style="text-align:right">SiteImprove pages</th>
+      <th scope="col" style="text-align:right">Monitor issues</th>
       <th scope="col" style="text-align:right">Critical + serious</th>
-      <th scope="col" class="group-start">Status<span class="visually-hidden"> (from the automated score)</span></th>
+      <th scope="col" class="group-start">Status</th>
       <th scope="col">Flags</th>
       <th scope="col">Reports</th>`;
   }
@@ -435,9 +442,9 @@ function headerCells(mode: TableMode): string {
       <th scope="col">Manual source</th>
       <th scope="col" class="group-start" style="text-align:right">Automated score</th>
       <th scope="col">Automated source</th>
-      <th scope="col" style="text-align:right">Pages tested<span class="visually-hidden"> (behind the automated score)</span></th>
-      <th scope="col" style="text-align:right">Open issues<span class="visually-hidden"> (axe Monitor)</span></th>
-      <th scope="col" class="group-start">Status<span class="visually-hidden"> (from the automated score)</span></th>`;
+      <th scope="col" style="text-align:right">Automated pages</th>
+      <th scope="col" style="text-align:right">Automated issues</th>
+      <th scope="col" class="group-start">Status</th>`;
 }
 
 /* -------------------------------------------------------------------------- */
