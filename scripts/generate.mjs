@@ -369,13 +369,16 @@ function agencyFromScan(scan) {
   return agencies[0] ?? UNATTRIBUTED;
 }
 
-/** Pick the most recent COMPLETED run (fallback: most recent run of any status). */
+/**
+ * Pick the most recent COMPLETED run. A scan with no completed run is a failed
+ * scan: return null so the caller drops it, rather than scoring a failed run.
+ */
 function pickLatestRun(runs) {
   if (!Array.isArray(runs) || runs.length === 0) return null;
   const completed = runs.filter((r) => String(r.status).toLowerCase() === 'completed');
-  const pool = completed.length ? completed : runs;
+  if (!completed.length) return null;
   // Prefer latest completedAt; fall back to highest runNumber.
-  return [...pool].sort((a, b) => {
+  return [...completed].sort((a, b) => {
     const ta = Date.parse(a.completedAt ?? '') || 0;
     const tb = Date.parse(b.completedAt ?? '') || 0;
     if (tb !== ta) return tb - ta;
@@ -401,13 +404,18 @@ async function fetchAxeMonitor(env) {
     return [];
   }
 
-  const headers = { 'X-API-Key': apiKey, Accept: 'application/json' };
+  // Set Accept-Language: Node's fetch sends `Accept-Language: *` by default,
+  // and axe Monitor answers that with a 500 (seen 2026-12; curl sends none).
+  const headers = { 'X-API-Key': apiKey, Accept: 'application/json', 'Accept-Language': 'en-US' };
 
   // 1) List every accessible scan (header-paginated). scans[]{id,name,groups[]}.
   const scans = await axePaginate(joinUrl(apiBase, '/scans'), headers, (b) => b.scans ?? []);
   console.log(`[axe Monitor] ${scans.length} scans found; fetching latest run per scan…`);
 
   let multiGroup = 0;
+  const noCompletedRun = []; // scans whose runs all failed (dropped)
+  const runsErrors = []; // scans whose /runs request errored (dropped)
+  let firstRunsError = null; // its response body names the cause
 
   // 2+3) For each scan, resolve latest-run score + domain. Bounded concurrency
   //      keeps build time reasonable without hammering the API.
@@ -417,15 +425,20 @@ async function fetchAxeMonitor(env) {
     const agency = agencyFromScan(scan);
 
     // Runs — one page of up to AXE_PER_PAGE is plenty to find the latest run.
+    // A 500 isn't retried; the scan is dropped and counted in the summary.
     let latest = null;
     let runsBody = null;
     try {
-      runsBody = await fetchJson(joinUrl(apiBase, `/scans/${scanId}/runs`), {
-        headers: { ...headers, 'X-Pagination-Per-Page': String(AXE_PER_PAGE) },
-      });
+      runsBody = await fetchJson(
+        joinUrl(apiBase, `/scans/${scanId}/runs`),
+        { headers: { ...headers, 'X-Pagination-Per-Page': String(AXE_PER_PAGE) } },
+        { retryServerErrors: false },
+      );
       latest = pickLatestRun(runsBody.scanRuns ?? []);
+      if (!latest) noCompletedRun.push(`${scanId} (${scan.name ?? 'unnamed'})`);
     } catch (err) {
-      console.warn(`[axe Monitor] scan ${scanId}: could not read runs — ${err.message}`);
+      runsErrors.push(`${scanId} (${err.status ?? err.message})`);
+      if (!firstRunsError) firstRunsError = err;
     }
     if (!latest) return null;
 
@@ -487,6 +500,23 @@ async function fetchAxeMonitor(env) {
     `[axe Monitor] issue profiles: ${profiled} scan(s) with a rule profile` +
       `${sampled ? ` (${sampled} built from the first ${AXE_ISSUE_MAX_PAGES * AXE_ISSUE_PER_PAGE} issues)` : ''}.`,
   );
+
+  if (noCompletedRun.length > 0) {
+    console.warn(
+      `[axe Monitor] dropped ${noCompletedRun.length} scan(s) with no completed run: ` +
+        noCompletedRun.join(', ')
+    );
+  }
+  if (runsErrors.length > 0) {
+    console.warn(
+      `[axe Monitor] dropped ${runsErrors.length} of ${scans.length} scan(s) because ` +
+        `their runs request failed (scan id, HTTP status): ${runsErrors.join(', ')}`
+    );
+    console.warn(
+      `[axe Monitor] first runs error: ${firstRunsError.message}\n` +
+        `  response body: ${firstRunsError.body || '(empty)'}`
+    );
+  }
 
   if (multiGroup > 0) {
     console.warn(
@@ -615,10 +645,12 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 /**
  * GET JSON with a clear error on non-2xx, and automatic retry/backoff on
- * rate-limit (429) and transient (502/503/504) responses. Honors a numeric
- * `Retry-After` header when present, else exponential backoff.
+ * rate-limit (429) and server (500–504) responses. Honors a numeric
+ * `Retry-After` header when present, else exponential backoff. With
+ * `retryServerErrors: false`, a 5xx fails at once (429 is still retried).
+ * A thrown HTTP error carries the response code as `err.status`.
  */
-async function fetchJson(url, init = {}, { retries = 8, cache = true } = {}) {
+async function fetchJson(url, init = {}, { retries = 8, cache = true, retryServerErrors = true } = {}) {
   const key = cacheKey(url, init);
 
   // 1) Serve from cache when possible. `cache: false` skips both the read and
@@ -648,7 +680,8 @@ async function fetchJson(url, init = {}, { retries = 8, cache = true } = {}) {
       return body;
     }
 
-    const retryable = res.status === 429 || (res.status >= 500 && res.status <= 504);
+    const retryable =
+      res.status === 429 || (retryServerErrors && res.status >= 500 && res.status <= 504);
     if (retryable && attempt < retries) {
       const retryAfter = Number(res.headers.get('retry-after'));
       const waitMs = Number.isFinite(retryAfter) && retryAfter > 0
@@ -657,7 +690,11 @@ async function fetchJson(url, init = {}, { retries = 8, cache = true } = {}) {
       await sleep(waitMs);
       continue;
     }
-    throw new Error(`${res.status} ${res.statusText} for ${String(url).split('?')[0]}`);
+    const err = new Error(`${res.status} ${res.statusText} for ${String(url).split('?')[0]}`);
+    err.status = res.status;
+    // Keep the start of the error body: it often names the real cause.
+    err.body = (await res.text().catch(() => '')).replace(/\s+/g, ' ').trim().slice(0, 300);
+    throw err;
   }
 }
 

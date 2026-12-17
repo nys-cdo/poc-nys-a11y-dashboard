@@ -1,6 +1,6 @@
 {
   "sourceUrl": "https://its.ny.gov/dcts",
-  "fetchedAt": "2026-09-09T11:23:52.453Z",
+  "fetchedAt": "2026-12-17T21:31:40.213Z",
   "dcts": [
     {
       "name": "Michael Allen",
@@ -119,12 +119,6 @@
       ]
     },
     {
-      "name": "Manohar Mathan",
-      "agencies": [
-        "ITS"
-      ]
-    },
-    {
       "name": "Elizabeth Moran",
       "agencies": [
         "Public Safety"
@@ -135,6 +129,12 @@
       "agencies": [
         "DOT",
         "NYMTC"
+      ]
+    },
+    {
+      "name": "Venkatesh Nattanmai",
+      "agencies": [
+        "DOH"
       ]
     },
     {
@@ -160,12 +160,6 @@
       "name": "Christopher O'Connor",
       "agencies": [
         "DHSES"
-      ]
-    },
-    {
-      "name": "Andrea Rohan",
-      "agencies": [
-        "DMV"
       ]
     },
     {
@@ -195,9 +189,9 @@
       ]
     },
     {
-      "name": "Ariel Vitello & Venkatesh Nattanmai",
+      "name": "Ariel Vitello",
       "agencies": [
-        "DOH"
+        "DMV"
       ]
     }
   ]
