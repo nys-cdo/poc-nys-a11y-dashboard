@@ -13,6 +13,12 @@
     { "url": "statistics.labor.ny.gov", "reason": "No longer a site" },
     { "url": "webnycore.ny.gov", "reason": "Not public-facing" },
     { "url": "webnydecstage.ny.gov", "reason": "Not public-facing" },
-    { "url": "webnymon.ny.gov", "reason": "Not public-facing" }
+    { "url": "webnymon.ny.gov", "reason": "Not public-facing" },
+    { "url": "abcdcomputech.dequecloud.com", "reason": "Deque test scan (nysits-abcd-883-test), not an NYS site" },
+    { "url": "vagelos.columbia.edu", "reason": "Not an NYS site; a DOH scan landed here after a redirect" },
+    { "url": "experience.arcgis.com", "reason": "Shared ArcGIS host; an OCM scan landed here after a redirect" },
+    { "url": "gamfin.com", "reason": "Not an NYS site; an OASAS scan landed here after a redirect" },
+    { "url": "educationbenefits.powerappsportals.us", "reason": "Vendor portal host; an OER scan landed here after a redirect" },
+    { "url": "fs.svc.ny.gov", "reason": "NY.gov sign-in service; an ITS scan landed on the login page" }
   ]
 }

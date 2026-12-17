@@ -1,0 +1,18 @@
+{
+  "capturedAt": "2026-09-21T06:41:55Z",
+  "month": "2026-09",
+  "source": "axe-monitor-run-history",
+  "sites": [
+    {
+      "domain": "abcdcomputech.dequecloud.com",
+      "agency": "Unattributed",
+      "axeMonitorScore": 0,
+      "siteImproveScore": null,
+      "auditorScore": null,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": null,
+      "axeMonitorPagesTested": null
+    }
+  ]
+}

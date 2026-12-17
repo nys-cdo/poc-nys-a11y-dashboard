@@ -1,0 +1,4958 @@
+{
+  "capturedAt": "2026-12-17T21:31:41.182Z",
+  "month": "2026-12",
+  "source": "dashboard",
+  "sites": [
+    {
+      "domain": "publicapps.troopers.ny.gov",
+      "agency": "Division of State Police",
+      "axeMonitorScore": 0,
+      "siteImproveScore": null,
+      "auditorScore": null,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": {
+        "total": 2,
+        "critical": 1,
+        "serious": 1,
+        "moderate": 0,
+        "minor": 0
+      },
+      "axeMonitorPagesTested": 1
+    },
+    {
+      "domain": "water.ny.gov",
+      "agency": "DEC",
+      "axeMonitorScore": 20,
+      "siteImproveScore": null,
+      "auditorScore": null,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": {
+        "total": 44,
+        "critical": 9,
+        "serious": 35,
+        "moderate": 0,
+        "minor": 0
+      },
+      "axeMonitorPagesTested": 4
+    },
+    {
+      "domain": "cpp.dos.ny.gov",
+      "agency": "DOS",
+      "axeMonitorScore": 60,
+      "siteImproveScore": null,
+      "auditorScore": null,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": {
+        "total": 4,
+        "critical": 0,
+        "serious": 4,
+        "moderate": 0,
+        "minor": 0
+      },
+      "axeMonitorPagesTested": 3
+    },
+    {
+      "domain": "lobbyingtraining.ethics.ny.gov",
+      "agency": "Ethics",
+      "axeMonitorScore": 100,
+      "siteImproveScore": 87,
+      "auditorScore": null,
+      "teamScore": 20,
+      "blocked": false,
+      "axeMonitorIssues": {
+        "total": 0,
+        "critical": 0,
+        "serious": 0,
+        "moderate": 0,
+        "minor": 0
+      },
+      "axeMonitorPagesTested": 4
+    },
+    {
+      "domain": "apa.ny.gov",
+      "agency": "APA",
+      "axeMonitorScore": 39,
+      "siteImproveScore": 72,
+      "auditorScore": null,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": {
+        "total": 6685,
+        "critical": 79,
+        "serious": 6606,
+        "moderate": 0,
+        "minor": 0
+      },
+      "axeMonitorPagesTested": 933
+    },
+    {
+      "domain": "abo.ny.gov",
+      "agency": "ABO",
+      "axeMonitorScore": 81,
+      "siteImproveScore": 92,
+      "auditorScore": null,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": {
+        "total": 261,
+        "critical": 4,
+        "serious": 257,
+        "moderate": 0,
+        "minor": 0
+      },
+      "axeMonitorPagesTested": 75
+    },
+    {
+      "domain": "bpca.ny.gov",
+      "agency": "BPCA",
+      "axeMonitorScore": 40,
+      "siteImproveScore": null,
+      "auditorScore": null,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": {
+        "total": 4676,
+        "critical": 2,
+        "serious": 4674,
+        "moderate": 0,
+        "minor": 0
+      },
+      "axeMonitorPagesTested": 197
+    },
+    {
+      "domain": "nysba.ny.gov",
+      "agency": "NYSBA",
+      "axeMonitorScore": 39,
+      "siteImproveScore": null,
+      "auditorScore": null,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": {
+        "total": 702,
+        "critical": 12,
+        "serious": 690,
+        "moderate": 0,
+        "minor": 0
+      },
+      "axeMonitorPagesTested": 160
+    },
+    {
+      "domain": "electionenforcement.ny.gov",
+      "agency": "NYSBE",
+      "axeMonitorScore": 61,
+      "siteImproveScore": 91,
+      "auditorScore": null,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": {
+        "total": 107,
+        "critical": 0,
+        "serious": 107,
+        "moderate": 0,
+        "minor": 0
+      },
+      "axeMonitorPagesTested": 20
+    },
+    {
+      "domain": "bfsa.ny.gov",
+      "agency": "BFSA",
+      "axeMonitorScore": 79,
+      "siteImproveScore": 91,
+      "auditorScore": null,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": {
+        "total": 841,
+        "critical": 0,
+        "serious": 841,
+        "moderate": 0,
+        "minor": 0
+      },
+      "axeMonitorPagesTested": 224
+    },
+    {
+      "domain": "ethics.ny.gov",
+      "agency": "Ethics",
+      "axeMonitorScore": 54,
+      "siteImproveScore": 89,
+      "auditorScore": null,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": {
+        "total": 15158,
+        "critical": 54,
+        "serious": 15104,
+        "moderate": 0,
+        "minor": 0
+      },
+      "axeMonitorPagesTested": 796
+    },
+    {
+      "domain": "cjn.ny.gov",
+      "agency": "CJN",
+      "axeMonitorScore": 89,
+      "siteImproveScore": 92,
+      "auditorScore": null,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": {
+        "total": 7,
+        "critical": 0,
+        "serious": 7,
+        "moderate": 0,
+        "minor": 0
+      },
+      "axeMonitorPagesTested": 11
+    },
+    {
+      "domain": "ccf.ny.gov",
+      "agency": "CC&F",
+      "axeMonitorScore": 62,
+      "siteImproveScore": null,
+      "auditorScore": 7,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": {
+        "total": 92,
+        "critical": 3,
+        "serious": 89,
+        "moderate": 0,
+        "minor": 0
+      },
+      "axeMonitorPagesTested": 60
+    },
+    {
+      "domain": "arts.ny.gov",
+      "agency": "NYSCA",
+      "axeMonitorScore": 38,
+      "siteImproveScore": 89,
+      "auditorScore": null,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": {
+        "total": 544,
+        "critical": 8,
+        "serious": 219,
+        "moderate": 315,
+        "minor": 2
+      },
+      "axeMonitorPagesTested": 70
+    },
+    {
+      "domain": "deferredcompboard.ny.gov",
+      "agency": "DCB",
+      "axeMonitorScore": 68,
+      "siteImproveScore": 93,
+      "auditorScore": null,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": {
+        "total": 70,
+        "critical": 0,
+        "serious": 70,
+        "moderate": 0,
+        "minor": 0
+      },
+      "axeMonitorPagesTested": 19
+    },
+    {
+      "domain": "agriculture.ny.gov",
+      "agency": "Ag&Markets",
+      "axeMonitorScore": 68,
+      "siteImproveScore": 89,
+      "auditorScore": null,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": {
+        "total": 7781,
+        "critical": 117,
+        "serious": 7659,
+        "moderate": 5,
+        "minor": 0
+      },
+      "axeMonitorPagesTested": 820
+    },
+    {
+      "domain": "farmdirectory.agriculture.ny.gov",
+      "agency": "Ag&Markets",
+      "axeMonitorScore": 52,
+      "siteImproveScore": null,
+      "auditorScore": null,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": {
+        "total": 80,
+        "critical": 80,
+        "serious": 0,
+        "moderate": 0,
+        "minor": 0
+      },
+      "axeMonitorPagesTested": 52
+    },
+    {
+      "domain": "nourish.ny.gov",
+      "agency": "Ag&Markets",
+      "axeMonitorScore": 100,
+      "siteImproveScore": null,
+      "auditorScore": null,
+      "teamScore": 20,
+      "blocked": false,
+      "axeMonitorIssues": {
+        "total": 0,
+        "critical": 0,
+        "serious": 0,
+        "moderate": 0,
+        "minor": 0
+      },
+      "axeMonitorPagesTested": 2
+    },
+    {
+      "domain": "nysfairgrounds.ny.gov",
+      "agency": "Ag&Markets",
+      "axeMonitorScore": 40,
+      "siteImproveScore": 87,
+      "auditorScore": 48,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": {
+        "total": 879,
+        "critical": 0,
+        "serious": 879,
+        "moderate": 0,
+        "minor": 0
+      },
+      "axeMonitorPagesTested": 70
+    },
+    {
+      "domain": "certified.ny.gov",
+      "agency": "Ag&Markets",
+      "axeMonitorScore": 74,
+      "siteImproveScore": 91,
+      "auditorScore": null,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": {
+        "total": 274,
+        "critical": 8,
+        "serious": 266,
+        "moderate": 0,
+        "minor": 0
+      },
+      "axeMonitorPagesTested": 67
+    },
+    {
+      "domain": "careermobilityoffice.cs.ny.gov",
+      "agency": "CS",
+      "axeMonitorScore": 86,
+      "siteImproveScore": null,
+      "auditorScore": 60,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": {
+        "total": 10282,
+        "critical": 0,
+        "serious": 10282,
+        "moderate": 0,
+        "minor": 0
+      },
+      "axeMonitorPagesTested": 1001
+    },
+    {
+      "domain": "cs.ny.gov",
+      "agency": "CS",
+      "axeMonitorScore": 82,
+      "siteImproveScore": 86,
+      "auditorScore": null,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": {
+        "total": 344,
+        "critical": 168,
+        "serious": 176,
+        "moderate": 0,
+        "minor": 0
+      },
+      "axeMonitorPagesTested": 991
+    },
+    {
+      "domain": "doccs.ny.gov",
+      "agency": "DOCS",
+      "axeMonitorScore": 78,
+      "siteImproveScore": 90,
+      "auditorScore": null,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": {
+        "total": 3034,
+        "critical": 18,
+        "serious": 3016,
+        "moderate": 0,
+        "minor": 0
+      },
+      "axeMonitorPagesTested": 445
+    },
+    {
+      "domain": "statejobs.ny.gov",
+      "agency": "CS",
+      "axeMonitorScore": 66,
+      "siteImproveScore": null,
+      "auditorScore": null,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": {
+        "total": 1409,
+        "critical": 6,
+        "serious": 1403,
+        "moderate": 0,
+        "minor": 0
+      },
+      "axeMonitorPagesTested": 128
+    },
+    {
+      "domain": "info.nystateofhealth.ny.gov",
+      "agency": "DOH",
+      "axeMonitorScore": 53,
+      "siteImproveScore": null,
+      "auditorScore": null,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": {
+        "total": 116,
+        "critical": 7,
+        "serious": 109,
+        "moderate": 0,
+        "minor": 0
+      },
+      "axeMonitorPagesTested": 11
+    },
+    {
+      "domain": "corcraft.ny.gov",
+      "agency": "DOCS",
+      "axeMonitorScore": 66,
+      "siteImproveScore": 92,
+      "auditorScore": null,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": {
+        "total": 599,
+        "critical": 8,
+        "serious": 591,
+        "moderate": 0,
+        "minor": 0
+      },
+      "axeMonitorPagesTested": 87
+    },
+    {
+      "domain": "climate.ny.gov",
+      "agency": "DEC",
+      "axeMonitorScore": 62,
+      "siteImproveScore": null,
+      "auditorScore": null,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": {
+        "total": 314,
+        "critical": 194,
+        "serious": 120,
+        "moderate": 0,
+        "minor": 0
+      },
+      "axeMonitorPagesTested": 45
+    },
+    {
+      "domain": "dec.ny.gov",
+      "agency": "DEC",
+      "axeMonitorScore": 85,
+      "siteImproveScore": 92,
+      "auditorScore": null,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": {
+        "total": 2410,
+        "critical": 303,
+        "serious": 2107,
+        "moderate": 0,
+        "minor": 0
+      },
+      "axeMonitorPagesTested": 920
+    },
+    {
+      "domain": "lgpc.ny.gov",
+      "agency": "LGPC",
+      "axeMonitorScore": 78,
+      "siteImproveScore": 91,
+      "auditorScore": null,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": {
+        "total": 307,
+        "critical": 48,
+        "serious": 259,
+        "moderate": 0,
+        "minor": 0
+      },
+      "axeMonitorPagesTested": 193
+    },
+    {
+      "domain": "woodproducts.ny.gov",
+      "agency": "DEC",
+      "axeMonitorScore": 88,
+      "siteImproveScore": 92,
+      "auditorScore": null,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": {
+        "total": 639,
+        "critical": 2,
+        "serious": 637,
+        "moderate": 0,
+        "minor": 0
+      },
+      "axeMonitorPagesTested": 257
+    },
+    {
+      "domain": "dfs.ny.gov",
+      "agency": "Department of Financial Services",
+      "axeMonitorScore": 70,
+      "siteImproveScore": 92,
+      "auditorScore": null,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": {
+        "total": 2781,
+        "critical": 377,
+        "serious": 2404,
+        "moderate": 0,
+        "minor": 0
+      },
+      "axeMonitorPagesTested": 939
+    },
+    {
+      "domain": "collegecovidreportcard.health.ny.gov",
+      "agency": "DOH",
+      "axeMonitorScore": 40,
+      "siteImproveScore": null,
+      "auditorScore": null,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": {
+        "total": 6,
+        "critical": 0,
+        "serious": 1,
+        "moderate": 5,
+        "minor": 0
+      },
+      "axeMonitorPagesTested": 1
+    },
+    {
+      "domain": "coronavirus.health.ny.gov",
+      "agency": "DOH",
+      "axeMonitorScore": 59,
+      "siteImproveScore": 89,
+      "auditorScore": null,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": {
+        "total": 1218,
+        "critical": 879,
+        "serious": 339,
+        "moderate": 0,
+        "minor": 0
+      },
+      "axeMonitorPagesTested": 40
+    },
+    {
+      "domain": "dsripdashboards.health.ny.gov",
+      "agency": "DOH",
+      "axeMonitorScore": 40,
+      "siteImproveScore": null,
+      "auditorScore": null,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": {
+        "total": 44,
+        "critical": 0,
+        "serious": 44,
+        "moderate": 0,
+        "minor": 0
+      },
+      "axeMonitorPagesTested": 17
+    },
+    {
+      "domain": "health.ny.gov",
+      "agency": "DOH",
+      "axeMonitorScore": 5,
+      "siteImproveScore": null,
+      "auditorScore": null,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": {
+        "total": 6660,
+        "critical": 1503,
+        "serious": 5154,
+        "moderate": 3,
+        "minor": 0
+      },
+      "axeMonitorPagesTested": 970
+    },
+    {
+      "domain": "nyshc.health.ny.gov",
+      "agency": "DOH",
+      "axeMonitorScore": 0,
+      "siteImproveScore": null,
+      "auditorScore": null,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": {
+        "total": 888,
+        "critical": 329,
+        "serious": 559,
+        "moderate": 0,
+        "minor": 0
+      },
+      "axeMonitorPagesTested": 37
+    },
+    {
+      "domain": "nyspltc.health.ny.gov",
+      "agency": "DOH",
+      "axeMonitorScore": 72,
+      "siteImproveScore": null,
+      "auditorScore": null,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": {
+        "total": 5,
+        "critical": 1,
+        "serious": 4,
+        "moderate": 0,
+        "minor": 0
+      },
+      "axeMonitorPagesTested": 12
+    },
+    {
+      "domain": "obsaer.health.ny.gov",
+      "agency": "DOH",
+      "axeMonitorScore": 0,
+      "siteImproveScore": null,
+      "auditorScore": null,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": {
+        "total": 30,
+        "critical": 5,
+        "serious": 25,
+        "moderate": 0,
+        "minor": 0
+      },
+      "axeMonitorPagesTested": 1
+    },
+    {
+      "domain": "planaheadny.health.ny.gov",
+      "agency": "DOH",
+      "axeMonitorScore": 40,
+      "siteImproveScore": null,
+      "auditorScore": null,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": {
+        "total": 71,
+        "critical": 0,
+        "serious": 71,
+        "moderate": 0,
+        "minor": 0
+      },
+      "axeMonitorPagesTested": 14
+    },
+    {
+      "domain": "pndslookup.health.ny.gov",
+      "agency": "DOH",
+      "axeMonitorScore": 36,
+      "siteImproveScore": null,
+      "auditorScore": null,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": {
+        "total": 42,
+        "critical": 1,
+        "serious": 30,
+        "moderate": 11,
+        "minor": 0
+      },
+      "axeMonitorPagesTested": 11
+    },
+    {
+      "domain": "profiles.health.ny.gov",
+      "agency": "DOH",
+      "axeMonitorScore": 24,
+      "siteImproveScore": null,
+      "auditorScore": null,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": {
+        "total": 39718,
+        "critical": 28045,
+        "serious": 11673,
+        "moderate": 0,
+        "minor": 0
+      },
+      "axeMonitorPagesTested": 1000
+    },
+    {
+      "domain": "regs.health.ny.gov",
+      "agency": "DOH",
+      "axeMonitorScore": 0,
+      "siteImproveScore": null,
+      "auditorScore": null,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": {
+        "total": 3864,
+        "critical": 1002,
+        "serious": 2862,
+        "moderate": 0,
+        "minor": 0
+      },
+      "axeMonitorPagesTested": 1001
+    },
+    {
+      "domain": "talktoyourpatients.health.ny.gov",
+      "agency": "DOH",
+      "axeMonitorScore": 49,
+      "siteImproveScore": null,
+      "auditorScore": null,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": {
+        "total": 7,
+        "critical": 0,
+        "serious": 7,
+        "moderate": 0,
+        "minor": 0
+      },
+      "axeMonitorPagesTested": 7
+    },
+    {
+      "domain": "wic2go.health.ny.gov",
+      "agency": "DOH",
+      "axeMonitorScore": 40,
+      "siteImproveScore": null,
+      "auditorScore": null,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": {
+        "total": 1,
+        "critical": 0,
+        "serious": 1,
+        "moderate": 0,
+        "minor": 0
+      },
+      "axeMonitorPagesTested": 1
+    },
+    {
+      "domain": "abscessus.wadsworth.org",
+      "agency": "DOH",
+      "axeMonitorScore": 100,
+      "siteImproveScore": null,
+      "auditorScore": null,
+      "teamScore": 20,
+      "blocked": false,
+      "axeMonitorIssues": {
+        "total": 0,
+        "critical": 0,
+        "serious": 0,
+        "moderate": 0,
+        "minor": 0
+      },
+      "axeMonitorPagesTested": 1
+    },
+    {
+      "domain": "bac.prod.nyeihub.com",
+      "agency": "DOH",
+      "axeMonitorScore": 0,
+      "siteImproveScore": null,
+      "auditorScore": null,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": {
+        "total": 73,
+        "critical": 68,
+        "serious": 5,
+        "moderate": 0,
+        "minor": 0
+      },
+      "axeMonitorPagesTested": 22
+    },
+    {
+      "domain": "donatelife.ny.gov",
+      "agency": "DOH",
+      "axeMonitorScore": 25,
+      "siteImproveScore": null,
+      "auditorScore": null,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": {
+        "total": 163,
+        "critical": 30,
+        "serious": 133,
+        "moderate": 0,
+        "minor": 0
+      },
+      "axeMonitorPagesTested": 16
+    },
+    {
+      "domain": "healthdata.ny.gov",
+      "agency": "DOH",
+      "axeMonitorScore": 40,
+      "siteImproveScore": null,
+      "auditorScore": null,
+      "teamScore": 20,
+      "blocked": false,
+      "axeMonitorIssues": {
+        "total": 22,
+        "critical": 0,
+        "serious": 22,
+        "moderate": 0,
+        "minor": 0
+      },
+      "axeMonitorPagesTested": 9
+    },
+    {
+      "domain": "helenhayeshospital.org",
+      "agency": "DOH",
+      "axeMonitorScore": 38,
+      "siteImproveScore": null,
+      "auditorScore": null,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": {
+        "total": 3606,
+        "critical": 60,
+        "serious": 3546,
+        "moderate": 0,
+        "minor": 0
+      },
+      "axeMonitorPagesTested": 372
+    },
+    {
+      "domain": "lgbthealthprogram.org",
+      "agency": "DOH",
+      "axeMonitorScore": 60,
+      "siteImproveScore": null,
+      "auditorScore": null,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": {
+        "total": 21,
+        "critical": 0,
+        "serious": 21,
+        "moderate": 0,
+        "minor": 0
+      },
+      "axeMonitorPagesTested": 15
+    },
+    {
+      "domain": "salmonella.wadsworth.org",
+      "agency": "DOH",
+      "axeMonitorScore": 0,
+      "siteImproveScore": null,
+      "auditorScore": null,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": {
+        "total": 28,
+        "critical": 26,
+        "serious": 2,
+        "moderate": 0,
+        "minor": 0
+      },
+      "axeMonitorPagesTested": 1
+    },
+    {
+      "domain": "smegmatis.wadsworth.org",
+      "agency": "DOH",
+      "axeMonitorScore": 0,
+      "siteImproveScore": null,
+      "auditorScore": null,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": {
+        "total": 51,
+        "critical": 37,
+        "serious": 14,
+        "moderate": 0,
+        "minor": 0
+      },
+      "axeMonitorPagesTested": 1
+    },
+    {
+      "domain": "wadsworth.org",
+      "agency": "DOH",
+      "axeMonitorScore": 55,
+      "siteImproveScore": null,
+      "auditorScore": null,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": {
+        "total": 4182,
+        "critical": 84,
+        "serious": 4098,
+        "moderate": 0,
+        "minor": 0
+      },
+      "axeMonitorPagesTested": 971
+    },
+    {
+      "domain": "dol.ny.gov",
+      "agency": "DOL",
+      "axeMonitorScore": 88,
+      "siteImproveScore": 89,
+      "auditorScore": null,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": {
+        "total": 3114,
+        "critical": 1846,
+        "serious": 1268,
+        "moderate": 0,
+        "minor": 0
+      },
+      "axeMonitorPagesTested": 976
+    },
+    {
+      "domain": "osos.labor.ny.gov",
+      "agency": "DOL",
+      "axeMonitorScore": 40,
+      "siteImproveScore": null,
+      "auditorScore": null,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": {
+        "total": 11,
+        "critical": 0,
+        "serious": 11,
+        "moderate": 0,
+        "minor": 0
+      },
+      "axeMonitorPagesTested": 2
+    },
+    {
+      "domain": "industrialappeals.ny.gov",
+      "agency": "DOL",
+      "axeMonitorScore": 76,
+      "siteImproveScore": 93,
+      "auditorScore": null,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": {
+        "total": 337,
+        "critical": 0,
+        "serious": 337,
+        "moderate": 0,
+        "minor": 0
+      },
+      "axeMonitorPagesTested": 20
+    },
+    {
+      "domain": "uiappeals.ny.gov",
+      "agency": "DOL",
+      "axeMonitorScore": 49,
+      "siteImproveScore": 91,
+      "auditorScore": null,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": {
+        "total": 249,
+        "critical": 33,
+        "serious": 216,
+        "moderate": 0,
+        "minor": 0
+      },
+      "axeMonitorPagesTested": 32
+    },
+    {
+      "domain": "dmv.ny.gov",
+      "agency": "DMV",
+      "axeMonitorScore": 94,
+      "siteImproveScore": 90,
+      "auditorScore": null,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": {
+        "total": 410,
+        "critical": 19,
+        "serious": 391,
+        "moderate": 0,
+        "minor": 0
+      },
+      "axeMonitorPagesTested": 472
+    },
+    {
+      "domain": "dos.ny.gov",
+      "agency": "DOS",
+      "axeMonitorScore": 59,
+      "siteImproveScore": 82,
+      "auditorScore": null,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": {
+        "total": 11515,
+        "critical": 99,
+        "serious": 11414,
+        "moderate": 2,
+        "minor": 0
+      },
+      "axeMonitorPagesTested": 765
+    },
+    {
+      "domain": "filing.dos.ny.gov",
+      "agency": "DOS",
+      "axeMonitorScore": 40,
+      "siteImproveScore": null,
+      "auditorScore": null,
+      "teamScore": 20,
+      "blocked": false,
+      "axeMonitorIssues": {
+        "total": 26,
+        "critical": 0,
+        "serious": 26,
+        "moderate": 0,
+        "minor": 0
+      },
+      "axeMonitorPagesTested": 4
+    },
+    {
+      "domain": "ejustice.ny.gov",
+      "agency": "DOS",
+      "axeMonitorScore": 100,
+      "siteImproveScore": null,
+      "auditorScore": null,
+      "teamScore": 60,
+      "blocked": false,
+      "axeMonitorIssues": {
+        "total": 0,
+        "critical": 0,
+        "serious": 0,
+        "moderate": 0,
+        "minor": 0
+      },
+      "axeMonitorPagesTested": 2
+    },
+    {
+      "domain": "businessexpress.ny.gov",
+      "agency": "DOS",
+      "axeMonitorScore": 38,
+      "siteImproveScore": null,
+      "auditorScore": 24,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": {
+        "total": 162,
+        "critical": 3,
+        "serious": 159,
+        "moderate": 0,
+        "minor": 0
+      },
+      "axeMonitorPagesTested": 69
+    },
+    {
+      "domain": "pic.dot.ny.gov",
+      "agency": "DOT",
+      "axeMonitorScore": 0,
+      "siteImproveScore": null,
+      "auditorScore": 60,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": {
+        "total": 10,
+        "critical": 10,
+        "serious": 0,
+        "moderate": 0,
+        "minor": 0
+      },
+      "axeMonitorPagesTested": 1
+    },
+    {
+      "domain": "projectdocs.dot.ny.gov",
+      "agency": "DOT",
+      "axeMonitorScore": 40,
+      "siteImproveScore": null,
+      "auditorScore": null,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": {
+        "total": 131,
+        "critical": 0,
+        "serious": 131,
+        "moderate": 0,
+        "minor": 0
+      },
+      "axeMonitorPagesTested": 19
+    },
+    {
+      "domain": "route17.dot.ny.gov",
+      "agency": "DOT",
+      "axeMonitorScore": 0,
+      "siteImproveScore": null,
+      "auditorScore": null,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": {
+        "total": 16,
+        "critical": 7,
+        "serious": 9,
+        "moderate": 0,
+        "minor": 0
+      },
+      "axeMonitorPagesTested": 1
+    },
+    {
+      "domain": "webapps.dot.ny.gov",
+      "agency": "DOT",
+      "axeMonitorScore": 55,
+      "siteImproveScore": 89,
+      "auditorScore": null,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": {
+        "total": 575,
+        "critical": 8,
+        "serious": 567,
+        "moderate": 0,
+        "minor": 0
+      },
+      "axeMonitorPagesTested": 76
+    },
+    {
+      "domain": "dot.ny.gov",
+      "agency": "DOT",
+      "axeMonitorScore": 1,
+      "siteImproveScore": 77,
+      "auditorScore": null,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": {
+        "total": 4591,
+        "critical": 1145,
+        "serious": 3443,
+        "moderate": 3,
+        "minor": 0
+      },
+      "axeMonitorPagesTested": 948
+    },
+    {
+      "domain": "nymtc.org",
+      "agency": "DOT",
+      "axeMonitorScore": 35,
+      "siteImproveScore": null,
+      "auditorScore": null,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": {
+        "total": 5043,
+        "critical": 332,
+        "serious": 4711,
+        "moderate": 0,
+        "minor": 0
+      },
+      "axeMonitorPagesTested": 368
+    },
+    {
+      "domain": "riekersolutions.com",
+      "agency": "DOT",
+      "axeMonitorScore": 17,
+      "siteImproveScore": null,
+      "auditorScore": null,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": {
+        "total": 48,
+        "critical": 6,
+        "serious": 42,
+        "moderate": 0,
+        "minor": 0
+      },
+      "axeMonitorPagesTested": 7
+    },
+    {
+      "domain": "tig.nymtc.org",
+      "agency": "DOT",
+      "axeMonitorScore": 12,
+      "siteImproveScore": null,
+      "auditorScore": null,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": {
+        "total": 9158,
+        "critical": 3339,
+        "serious": 5819,
+        "moderate": 0,
+        "minor": 0
+      },
+      "axeMonitorPagesTested": 995
+    },
+    {
+      "domain": "nics.ny.gov",
+      "agency": "DCJS",
+      "axeMonitorScore": 100,
+      "siteImproveScore": 94,
+      "auditorScore": null,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": {
+        "total": 0,
+        "critical": 0,
+        "serious": 0,
+        "moderate": 0,
+        "minor": 0
+      },
+      "axeMonitorPagesTested": 10
+    },
+    {
+      "domain": "amber.ny.gov",
+      "agency": "DHSES",
+      "axeMonitorScore": 77,
+      "siteImproveScore": 94,
+      "auditorScore": null,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": {
+        "total": 30,
+        "critical": 0,
+        "serious": 30,
+        "moderate": 0,
+        "minor": 0
+      },
+      "axeMonitorPagesTested": 8
+    },
+    {
+      "domain": "grants.dhses.ny.gov",
+      "agency": "DHSES",
+      "axeMonitorScore": 0,
+      "siteImproveScore": null,
+      "auditorScore": null,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": {
+        "total": 4,
+        "critical": 1,
+        "serious": 3,
+        "moderate": 0,
+        "minor": 0
+      },
+      "axeMonitorPagesTested": 1
+    },
+    {
+      "domain": "oopalert.ny.gov",
+      "agency": "DHSES",
+      "axeMonitorScore": 10,
+      "siteImproveScore": null,
+      "auditorScore": null,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": {
+        "total": 14,
+        "critical": 5,
+        "serious": 9,
+        "moderate": 0,
+        "minor": 0
+      },
+      "axeMonitorPagesTested": 4
+    },
+    {
+      "domain": "resilient.ny.gov",
+      "agency": "DHSES",
+      "axeMonitorScore": 70,
+      "siteImproveScore": 92,
+      "auditorScore": null,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": {
+        "total": 335,
+        "critical": 0,
+        "serious": 335,
+        "moderate": 0,
+        "minor": 0
+      },
+      "axeMonitorPagesTested": 76
+    },
+    {
+      "domain": "hcr.ny.gov",
+      "agency": "DHCR",
+      "axeMonitorScore": 71,
+      "siteImproveScore": 89,
+      "auditorScore": null,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": {
+        "total": 3621,
+        "critical": 169,
+        "serious": 3451,
+        "moderate": 1,
+        "minor": 0
+      },
+      "axeMonitorPagesTested": 613
+    },
+    {
+      "domain": "housingsearch.hcr.ny.gov",
+      "agency": "DHCR",
+      "axeMonitorScore": 80,
+      "siteImproveScore": null,
+      "auditorScore": 8,
+      "teamScore": 20,
+      "blocked": false,
+      "axeMonitorIssues": {
+        "total": 11,
+        "critical": 0,
+        "serious": 11,
+        "moderate": 0,
+        "minor": 0
+      },
+      "axeMonitorPagesTested": 9
+    },
+    {
+      "domain": "section8.hcr.ny.gov",
+      "agency": "DHCR",
+      "axeMonitorScore": 100,
+      "siteImproveScore": null,
+      "auditorScore": null,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": {
+        "total": 0,
+        "critical": 0,
+        "serious": 0,
+        "moderate": 0,
+        "minor": 0
+      },
+      "axeMonitorPagesTested": 6
+    },
+    {
+      "domain": "dhr.ny.gov",
+      "agency": "DHR",
+      "axeMonitorScore": 84,
+      "siteImproveScore": 92,
+      "auditorScore": null,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": {
+        "total": 1499,
+        "critical": 2,
+        "serious": 1497,
+        "moderate": 0,
+        "minor": 0
+      },
+      "axeMonitorPagesTested": 403
+    },
+    {
+      "domain": "dmna.ny.gov",
+      "agency": "DMNA",
+      "axeMonitorScore": 41,
+      "siteImproveScore": null,
+      "auditorScore": null,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": {
+        "total": 11257,
+        "critical": 52,
+        "serious": 11205,
+        "moderate": 0,
+        "minor": 0
+      },
+      "axeMonitorPagesTested": 999
+    },
+    {
+      "domain": "museum.dmna.ny.gov",
+      "agency": "DMNA",
+      "axeMonitorScore": 20,
+      "siteImproveScore": null,
+      "auditorScore": null,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": {
+        "total": 30033,
+        "critical": 1129,
+        "serious": 28904,
+        "moderate": 0,
+        "minor": 0
+      },
+      "axeMonitorPagesTested": 996
+    },
+    {
+      "domain": "nysmm.inmagic.com",
+      "agency": "DMNA",
+      "axeMonitorScore": 14,
+      "siteImproveScore": null,
+      "auditorScore": null,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": {
+        "total": 350,
+        "critical": 108,
+        "serious": 242,
+        "moderate": 0,
+        "minor": 0
+      },
+      "axeMonitorPagesTested": 26
+    },
+    {
+      "domain": "firearms.troopers.ny.gov",
+      "agency": "DSP",
+      "axeMonitorScore": 40,
+      "siteImproveScore": null,
+      "auditorScore": null,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": {
+        "total": 16,
+        "critical": 0,
+        "serious": 16,
+        "moderate": 0,
+        "minor": 0
+      },
+      "axeMonitorPagesTested": 2
+    },
+    {
+      "domain": "troopers.ny.gov",
+      "agency": "DSP",
+      "axeMonitorScore": 58,
+      "siteImproveScore": 89,
+      "auditorScore": null,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": {
+        "total": 14789,
+        "critical": 31,
+        "serious": 14758,
+        "moderate": 0,
+        "minor": 0
+      },
+      "axeMonitorPagesTested": 871
+    },
+    {
+      "domain": "joinstatepolice.ny.gov",
+      "agency": "DSP",
+      "axeMonitorScore": 48,
+      "siteImproveScore": 91,
+      "auditorScore": null,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": {
+        "total": 3166,
+        "critical": 0,
+        "serious": 3166,
+        "moderate": 0,
+        "minor": 0
+      },
+      "axeMonitorPagesTested": 186
+    },
+    {
+      "domain": "dta.ny.gov",
+      "agency": "DTA",
+      "axeMonitorScore": 100,
+      "siteImproveScore": null,
+      "auditorScore": null,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": {
+        "total": 0,
+        "critical": 0,
+        "serious": 0,
+        "moderate": 0,
+        "minor": 0
+      },
+      "axeMonitorPagesTested": 42
+    },
+    {
+      "domain": "openbudget.ny.gov",
+      "agency": "DOB",
+      "axeMonitorScore": 86,
+      "siteImproveScore": null,
+      "auditorScore": 0,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": {
+        "total": 45,
+        "critical": 21,
+        "serious": 24,
+        "moderate": 0,
+        "minor": 0
+      },
+      "axeMonitorPagesTested": 31
+    },
+    {
+      "domain": "cpc.ny.gov",
+      "agency": "CPC",
+      "axeMonitorScore": 85,
+      "siteImproveScore": 93,
+      "auditorScore": null,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": {
+        "total": 55,
+        "critical": 0,
+        "serious": 55,
+        "moderate": 0,
+        "minor": 0
+      },
+      "axeMonitorPagesTested": 24
+    },
+    {
+      "domain": "frb.ny.gov",
+      "agency": "DOB",
+      "axeMonitorScore": 85,
+      "siteImproveScore": null,
+      "auditorScore": 40,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": {
+        "total": 61,
+        "critical": 0,
+        "serious": 61,
+        "moderate": 0,
+        "minor": 0
+      },
+      "axeMonitorPagesTested": 24
+    },
+    {
+      "domain": "nylottery.ny.gov",
+      "agency": "Lottery",
+      "axeMonitorScore": 0,
+      "siteImproveScore": null,
+      "auditorScore": null,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": {
+        "total": 2587,
+        "critical": 1621,
+        "serious": 966,
+        "moderate": 0,
+        "minor": 0
+      },
+      "axeMonitorPagesTested": 232
+    },
+    {
+      "domain": "veterans.ny.gov",
+      "agency": "DVS",
+      "axeMonitorScore": 68,
+      "siteImproveScore": 90,
+      "auditorScore": null,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": {
+        "total": 1247,
+        "critical": 6,
+        "serious": 1241,
+        "moderate": 0,
+        "minor": 0
+      },
+      "axeMonitorPagesTested": 104
+    },
+    {
+      "domain": "nysveteransadmin.ny.gov",
+      "agency": "DVS",
+      "axeMonitorScore": 0,
+      "siteImproveScore": null,
+      "auditorScore": null,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": {
+        "total": 5,
+        "critical": 2,
+        "serious": 3,
+        "moderate": 0,
+        "minor": 0
+      },
+      "axeMonitorPagesTested": 1
+    },
+    {
+      "domain": "digitalcollections.archives.nysed.gov",
+      "agency": "NYSED",
+      "axeMonitorScore": 1,
+      "siteImproveScore": null,
+      "auditorScore": null,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": {
+        "total": 23216,
+        "critical": 3020,
+        "serious": 20196,
+        "moderate": 0,
+        "minor": 0
+      },
+      "axeMonitorPagesTested": 997
+    },
+    {
+      "domain": "nysed.gov",
+      "agency": "NYSED",
+      "axeMonitorScore": 85,
+      "siteImproveScore": null,
+      "auditorScore": null,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": {
+        "total": 907,
+        "critical": 48,
+        "serious": 853,
+        "moderate": 6,
+        "minor": 0
+      },
+      "axeMonitorPagesTested": 987
+    },
+    {
+      "domain": "nysm.nysed.gov",
+      "agency": "NYSED",
+      "axeMonitorScore": 68,
+      "siteImproveScore": null,
+      "auditorScore": null,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": {
+        "total": 847,
+        "critical": 294,
+        "serious": 553,
+        "moderate": 0,
+        "minor": 0
+      },
+      "axeMonitorPagesTested": 985
+    },
+    {
+      "domain": "p12.nysed.gov",
+      "agency": "NYSED",
+      "axeMonitorScore": 76,
+      "siteImproveScore": null,
+      "auditorScore": null,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": {
+        "total": 1667,
+        "critical": 12,
+        "serious": 1655,
+        "moderate": 0,
+        "minor": 0
+      },
+      "axeMonitorPagesTested": 801
+    },
+    {
+      "domain": "stateaid.nysed.gov",
+      "agency": "NYSED",
+      "axeMonitorScore": 39,
+      "siteImproveScore": null,
+      "auditorScore": null,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": {
+        "total": 916,
+        "critical": 170,
+        "serious": 746,
+        "moderate": 0,
+        "minor": 0
+      },
+      "axeMonitorPagesTested": 279
+    },
+    {
+      "domain": "esd.ny.gov",
+      "agency": "ESD",
+      "axeMonitorScore": 46,
+      "siteImproveScore": 85,
+      "auditorScore": null,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": {
+        "total": 2475,
+        "critical": 538,
+        "serious": 1936,
+        "moderate": 1,
+        "minor": 0
+      },
+      "axeMonitorPagesTested": 472
+    },
+    {
+      "domain": "filmtaxcredit.apps.esd.ny.gov",
+      "agency": "ESD",
+      "axeMonitorScore": 13,
+      "siteImproveScore": null,
+      "auditorScore": null,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": {
+        "total": 10,
+        "critical": 4,
+        "serious": 6,
+        "moderate": 0,
+        "minor": 0
+      },
+      "axeMonitorPagesTested": 3
+    },
+    {
+      "domain": "formrouter.apps.esd.ny.gov",
+      "agency": "ESD",
+      "axeMonitorScore": 0,
+      "siteImproveScore": null,
+      "auditorScore": null,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": {
+        "total": 3,
+        "critical": 2,
+        "serious": 1,
+        "moderate": 0,
+        "minor": 0
+      },
+      "axeMonitorPagesTested": 1
+    },
+    {
+      "domain": "nyventuresapply.esd.ny.gov",
+      "agency": "ESD",
+      "axeMonitorScore": 0,
+      "siteImproveScore": null,
+      "auditorScore": null,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": {
+        "total": 2,
+        "critical": 1,
+        "serious": 1,
+        "moderate": 0,
+        "minor": 0
+      },
+      "axeMonitorPagesTested": 1
+    },
+    {
+      "domain": "cfaresources.ny.gov",
+      "agency": "ESD",
+      "axeMonitorScore": 40,
+      "siteImproveScore": 97,
+      "auditorScore": null,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": {
+        "total": 30,
+        "critical": 0,
+        "serious": 30,
+        "moderate": 0,
+        "minor": 0
+      },
+      "axeMonitorPagesTested": 2
+    },
+    {
+      "domain": "hesc.ny.gov",
+      "agency": "HESC",
+      "axeMonitorScore": 96,
+      "siteImproveScore": 90,
+      "auditorScore": null,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": {
+        "total": 220,
+        "critical": 21,
+        "serious": 199,
+        "moderate": 0,
+        "minor": 0
+      },
+      "axeMonitorPagesTested": 519
+    },
+    {
+      "domain": "nysdreamists.hesc.ny.gov",
+      "agency": "HESC",
+      "axeMonitorScore": 27,
+      "siteImproveScore": null,
+      "auditorScore": null,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": {
+        "total": 20,
+        "critical": 2,
+        "serious": 12,
+        "moderate": 6,
+        "minor": 0
+      },
+      "axeMonitorPagesTested": 6
+    },
+    {
+      "domain": "billing.its.ny.gov",
+      "agency": "ITS",
+      "axeMonitorScore": 35,
+      "siteImproveScore": null,
+      "auditorScore": null,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": {
+        "total": 18,
+        "critical": 6,
+        "serious": 12,
+        "moderate": 0,
+        "minor": 0
+      },
+      "axeMonitorPagesTested": 4
+    },
+    {
+      "domain": "data.ny.gov",
+      "agency": "ITS",
+      "axeMonitorScore": 43,
+      "siteImproveScore": null,
+      "auditorScore": null,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": {
+        "total": 1950,
+        "critical": 112,
+        "serious": 1838,
+        "moderate": 0,
+        "minor": 0
+      },
+      "axeMonitorPagesTested": 904
+    },
+    {
+      "domain": "gis.ny.gov",
+      "agency": "ITS",
+      "axeMonitorScore": 88,
+      "siteImproveScore": 90,
+      "auditorScore": null,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": {
+        "total": 141,
+        "critical": 5,
+        "serious": 136,
+        "moderate": 0,
+        "minor": 0
+      },
+      "axeMonitorPagesTested": 131
+    },
+    {
+      "domain": "health.data.ny.gov",
+      "agency": "ITS",
+      "axeMonitorScore": 54,
+      "siteImproveScore": null,
+      "auditorScore": null,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": {
+        "total": 786,
+        "critical": 0,
+        "serious": 786,
+        "moderate": 0,
+        "minor": 0
+      },
+      "axeMonitorPagesTested": 688
+    },
+    {
+      "domain": "search.ny.gov",
+      "agency": "ITS",
+      "axeMonitorScore": 100,
+      "siteImproveScore": null,
+      "auditorScore": null,
+      "teamScore": 60,
+      "blocked": false,
+      "axeMonitorIssues": {
+        "total": 0,
+        "critical": 0,
+        "serious": 0,
+        "moderate": 0,
+        "minor": 0
+      },
+      "axeMonitorPagesTested": 3
+    },
+    {
+      "domain": "trainingspace.ny.gov",
+      "agency": "ITS",
+      "axeMonitorScore": 91,
+      "siteImproveScore": null,
+      "auditorScore": null,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": {
+        "total": 17,
+        "critical": 5,
+        "serious": 12,
+        "moderate": 0,
+        "minor": 0
+      },
+      "axeMonitorPagesTested": 61
+    },
+    {
+      "domain": "upload.ny.gov",
+      "agency": "ITS",
+      "axeMonitorScore": 100,
+      "siteImproveScore": null,
+      "auditorScore": null,
+      "teamScore": 60,
+      "blocked": false,
+      "axeMonitorIssues": null,
+      "axeMonitorPagesTested": 2
+    },
+    {
+      "domain": "whoswho.gis.ny.gov",
+      "agency": "ITS",
+      "axeMonitorScore": 40,
+      "siteImproveScore": null,
+      "auditorScore": null,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": {
+        "total": 1,
+        "critical": 0,
+        "serious": 1,
+        "moderate": 0,
+        "minor": 0
+      },
+      "axeMonitorPagesTested": 1
+    },
+    {
+      "domain": "rapps.ny.gov",
+      "agency": "ITS",
+      "axeMonitorScore": 0,
+      "siteImproveScore": null,
+      "auditorScore": null,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": {
+        "total": 8,
+        "critical": 2,
+        "serious": 5,
+        "moderate": 1,
+        "minor": 0
+      },
+      "axeMonitorPagesTested": 2
+    },
+    {
+      "domain": "legethics.ny.gov",
+      "agency": "JCOPE",
+      "axeMonitorScore": 87,
+      "siteImproveScore": null,
+      "auditorScore": null,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": {
+        "total": 18,
+        "critical": 0,
+        "serious": 18,
+        "moderate": 0,
+        "minor": 0
+      },
+      "axeMonitorPagesTested": 80
+    },
+    {
+      "domain": "nypa.gov",
+      "agency": "NYPA",
+      "axeMonitorScore": 35,
+      "siteImproveScore": null,
+      "auditorScore": null,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": {
+        "total": 1556,
+        "critical": 129,
+        "serious": 1426,
+        "moderate": 1,
+        "minor": 0
+      },
+      "axeMonitorPagesTested": 303
+    },
+    {
+      "domain": "services.nypa.gov",
+      "agency": "NYPA",
+      "axeMonitorScore": 38,
+      "siteImproveScore": null,
+      "auditorScore": null,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": {
+        "total": 160,
+        "critical": 17,
+        "serious": 143,
+        "moderate": 0,
+        "minor": 0
+      },
+      "axeMonitorPagesTested": 35
+    },
+    {
+      "domain": "capandinvest.ny.gov",
+      "agency": "NYSERDA",
+      "axeMonitorScore": 100,
+      "siteImproveScore": null,
+      "auditorScore": null,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": {
+        "total": 0,
+        "critical": 0,
+        "serious": 0,
+        "moderate": 0,
+        "minor": 0
+      },
+      "axeMonitorPagesTested": 8
+    },
+    {
+      "domain": "der.nyserda.ny.gov",
+      "agency": "NYSERDA",
+      "axeMonitorScore": 17,
+      "siteImproveScore": null,
+      "auditorScore": null,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": {
+        "total": 5580,
+        "critical": 1247,
+        "serious": 1164,
+        "moderate": 1432,
+        "minor": 1737
+      },
+      "axeMonitorPagesTested": 220
+    },
+    {
+      "domain": "forms.nyserda.ny.gov",
+      "agency": "NYSERDA",
+      "axeMonitorScore": 35,
+      "siteImproveScore": null,
+      "auditorScore": null,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": {
+        "total": 6,
+        "critical": 3,
+        "serious": 3,
+        "moderate": 0,
+        "minor": 0
+      },
+      "axeMonitorPagesTested": 4
+    },
+    {
+      "domain": "nyserda.ny.gov",
+      "agency": "NYSERDA",
+      "axeMonitorScore": 63,
+      "siteImproveScore": null,
+      "auditorScore": null,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": {
+        "total": 6783,
+        "critical": 333,
+        "serious": 974,
+        "moderate": 5393,
+        "minor": 83
+      },
+      "axeMonitorPagesTested": 975
+    },
+    {
+      "domain": "portal.nyserda.ny.gov",
+      "agency": "NYSERDA",
+      "axeMonitorScore": 40,
+      "siteImproveScore": null,
+      "auditorScore": null,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": {
+        "total": 43,
+        "critical": 0,
+        "serious": 7,
+        "moderate": 36,
+        "minor": 0
+      },
+      "axeMonitorPagesTested": 3
+    },
+    {
+      "domain": "nygats.ny.gov",
+      "agency": "NYSERDA",
+      "axeMonitorScore": 21,
+      "siteImproveScore": null,
+      "auditorScore": null,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": {
+        "total": 74,
+        "critical": 14,
+        "serious": 60,
+        "moderate": 0,
+        "minor": 0
+      },
+      "axeMonitorPagesTested": 23
+    },
+    {
+      "domain": "fcb.ny.gov",
+      "agency": "New York State Financial Control Board",
+      "axeMonitorScore": 23,
+      "siteImproveScore": 92,
+      "auditorScore": null,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": {
+        "total": 339,
+        "critical": 62,
+        "serious": 277,
+        "moderate": 0,
+        "minor": 0
+      },
+      "axeMonitorPagesTested": 37
+    },
+    {
+      "domain": "cgo.gaming.ny.gov",
+      "agency": "Gaming",
+      "axeMonitorScore": 30,
+      "siteImproveScore": null,
+      "auditorScore": null,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": {
+        "total": 31,
+        "critical": 4,
+        "serious": 27,
+        "moderate": 0,
+        "minor": 0
+      },
+      "axeMonitorPagesTested": 4
+    },
+    {
+      "domain": "exclusion.gaming.ny.gov",
+      "agency": "Gaming",
+      "axeMonitorScore": 40,
+      "siteImproveScore": null,
+      "auditorScore": null,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": {
+        "total": 4,
+        "critical": 0,
+        "serious": 4,
+        "moderate": 0,
+        "minor": 0
+      },
+      "axeMonitorPagesTested": 1
+    },
+    {
+      "domain": "waterfront.ny.gov",
+      "agency": "NYWC",
+      "axeMonitorScore": 70,
+      "siteImproveScore": 89,
+      "auditorScore": null,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": {
+        "total": 781,
+        "critical": 0,
+        "serious": 781,
+        "moderate": 0,
+        "minor": 0
+      },
+      "axeMonitorPagesTested": 144
+    },
+    {
+      "domain": "thruway.ny.gov",
+      "agency": "NYSTA",
+      "axeMonitorScore": null,
+      "siteImproveScore": 92,
+      "auditorScore": null,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": null,
+      "axeMonitorPagesTested": null
+    },
+    {
+      "domain": "cdd.ny.gov",
+      "agency": "OPWDD",
+      "axeMonitorScore": 67,
+      "siteImproveScore": 91,
+      "auditorScore": null,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": {
+        "total": 928,
+        "critical": 63,
+        "serious": 865,
+        "moderate": 0,
+        "minor": 0
+      },
+      "axeMonitorPagesTested": 156
+    },
+    {
+      "domain": "directsupportcareers.com",
+      "agency": "OPWDD",
+      "axeMonitorScore": 85,
+      "siteImproveScore": 90,
+      "auditorScore": null,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": {
+        "total": 6,
+        "critical": 0,
+        "serious": 6,
+        "moderate": 0,
+        "minor": 0
+      },
+      "axeMonitorPagesTested": 12
+    },
+    {
+      "domain": "opdv.ny.gov",
+      "agency": "OPDV",
+      "axeMonitorScore": 77,
+      "siteImproveScore": 92,
+      "auditorScore": null,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": {
+        "total": 590,
+        "critical": 25,
+        "serious": 565,
+        "moderate": 0,
+        "minor": 0
+      },
+      "axeMonitorPagesTested": 118
+    },
+    {
+      "domain": "apps.oasas.ny.gov",
+      "agency": "OASAS",
+      "axeMonitorScore": 0,
+      "siteImproveScore": null,
+      "auditorScore": null,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": {
+        "total": 122,
+        "critical": 2,
+        "serious": 21,
+        "moderate": 99,
+        "minor": 0
+      },
+      "axeMonitorPagesTested": 1
+    },
+    {
+      "domain": "credentialing.oasas.ny.gov",
+      "agency": "OASAS",
+      "axeMonitorScore": 33,
+      "siteImproveScore": null,
+      "auditorScore": null,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": {
+        "total": 14,
+        "critical": 3,
+        "serious": 11,
+        "moderate": 0,
+        "minor": 0
+      },
+      "axeMonitorPagesTested": 6
+    },
+    {
+      "domain": "oasas.ny.gov",
+      "agency": "OASAS",
+      "axeMonitorScore": 56,
+      "siteImproveScore": 88,
+      "auditorScore": null,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": {
+        "total": 10945,
+        "critical": 372,
+        "serious": 5042,
+        "moderate": 5520,
+        "minor": 11
+      },
+      "axeMonitorPagesTested": 928
+    },
+    {
+      "domain": "cannabis.ny.gov",
+      "agency": "OCM",
+      "axeMonitorScore": 67,
+      "siteImproveScore": 95,
+      "auditorScore": null,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": {
+        "total": 3478,
+        "critical": 40,
+        "serious": 3438,
+        "moderate": 0,
+        "minor": 0
+      },
+      "axeMonitorPagesTested": 188
+    },
+    {
+      "domain": "countyplans.ocfs.ny.gov",
+      "agency": "OCFS",
+      "axeMonitorScore": 100,
+      "siteImproveScore": null,
+      "auditorScore": null,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": {
+        "total": 0,
+        "critical": 0,
+        "serious": 0,
+        "moderate": 0,
+        "minor": 0
+      },
+      "axeMonitorPagesTested": 6
+    },
+    {
+      "domain": "helphubforfamilies.ny.gov",
+      "agency": "OCFS",
+      "axeMonitorScore": 95,
+      "siteImproveScore": 92,
+      "auditorScore": null,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": {
+        "total": 3,
+        "critical": 0,
+        "serious": 3,
+        "moderate": 0,
+        "minor": 0
+      },
+      "axeMonitorPagesTested": 23
+    },
+    {
+      "domain": "cybertraining.ny.gov",
+      "agency": "OER",
+      "axeMonitorScore": 100,
+      "siteImproveScore": null,
+      "auditorScore": null,
+      "teamScore": 60,
+      "blocked": false,
+      "axeMonitorIssues": null,
+      "axeMonitorPagesTested": 1
+    },
+    {
+      "domain": "nyscseapartnership.org",
+      "agency": "OER",
+      "axeMonitorScore": 0,
+      "siteImproveScore": 83,
+      "auditorScore": null,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": {
+        "total": 1647,
+        "critical": 691,
+        "serious": 956,
+        "moderate": 0,
+        "minor": 0
+      },
+      "axeMonitorPagesTested": 636
+    },
+    {
+      "domain": "ogs.ny.gov",
+      "agency": "OGS",
+      "axeMonitorScore": 78,
+      "siteImproveScore": 88,
+      "auditorScore": 0,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": {
+        "total": 13558,
+        "critical": 298,
+        "serious": 13260,
+        "moderate": 0,
+        "minor": 0
+      },
+      "axeMonitorPagesTested": 900
+    },
+    {
+      "domain": "salesreports.ogs.ny.gov",
+      "agency": "OGS",
+      "axeMonitorScore": 50,
+      "siteImproveScore": null,
+      "auditorScore": null,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": {
+        "total": 2,
+        "critical": 2,
+        "serious": 0,
+        "moderate": 0,
+        "minor": 0
+      },
+      "axeMonitorPagesTested": 4
+    },
+    {
+      "domain": "sdves.ogs.ny.gov",
+      "agency": "OGS",
+      "axeMonitorScore": 44,
+      "siteImproveScore": null,
+      "auditorScore": null,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": {
+        "total": 45,
+        "critical": 26,
+        "serious": 19,
+        "moderate": 0,
+        "minor": 0
+      },
+      "axeMonitorPagesTested": 5
+    },
+    {
+      "domain": "cams.omh.ny.gov",
+      "agency": "OMH",
+      "axeMonitorScore": 100,
+      "siteImproveScore": null,
+      "auditorScore": null,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": {
+        "total": 0,
+        "critical": 0,
+        "serious": 0,
+        "moderate": 0,
+        "minor": 0
+      },
+      "axeMonitorPagesTested": 2
+    },
+    {
+      "domain": "cnda.omh.ny.gov",
+      "agency": "OMH",
+      "axeMonitorScore": 100,
+      "siteImproveScore": null,
+      "auditorScore": null,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": {
+        "total": 0,
+        "critical": 0,
+        "serious": 0,
+        "moderate": 0,
+        "minor": 0
+      },
+      "axeMonitorPagesTested": 2
+    },
+    {
+      "domain": "pcs.omh.ny.gov",
+      "agency": "OMH",
+      "axeMonitorScore": 100,
+      "siteImproveScore": null,
+      "auditorScore": null,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": {
+        "total": 0,
+        "critical": 0,
+        "serious": 0,
+        "moderate": 0,
+        "minor": 0
+      },
+      "axeMonitorPagesTested": 2
+    },
+    {
+      "domain": "rtf.omh.ny.gov",
+      "agency": "OMH",
+      "axeMonitorScore": 100,
+      "siteImproveScore": null,
+      "auditorScore": null,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": {
+        "total": 0,
+        "critical": 0,
+        "serious": 0,
+        "moderate": 0,
+        "minor": 0
+      },
+      "axeMonitorPagesTested": 1
+    },
+    {
+      "domain": "clozapine.practiceinnovations.org",
+      "agency": "OMH",
+      "axeMonitorScore": 40,
+      "siteImproveScore": null,
+      "auditorScore": null,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": {
+        "total": 2,
+        "critical": 0,
+        "serious": 1,
+        "moderate": 1,
+        "minor": 0
+      },
+      "axeMonitorPagesTested": 1
+    },
+    {
+      "domain": "ext.opwdd.ny.gov",
+      "agency": "OPWDD",
+      "axeMonitorScore": 0,
+      "siteImproveScore": null,
+      "auditorScore": null,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": {
+        "total": 63,
+        "critical": 21,
+        "serious": 42,
+        "moderate": 0,
+        "minor": 0
+      },
+      "axeMonitorPagesTested": 10
+    },
+    {
+      "domain": "my.opwdd.ny.gov",
+      "agency": "OPWDD",
+      "axeMonitorScore": 0,
+      "siteImproveScore": null,
+      "auditorScore": null,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": {
+        "total": 43,
+        "critical": 6,
+        "serious": 37,
+        "moderate": 0,
+        "minor": 0
+      },
+      "axeMonitorPagesTested": 6
+    },
+    {
+      "domain": "opwdd.ny.gov",
+      "agency": "OPWDD",
+      "axeMonitorScore": 79,
+      "siteImproveScore": 86,
+      "auditorScore": null,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": {
+        "total": 4503,
+        "critical": 202,
+        "serious": 4301,
+        "moderate": 0,
+        "minor": 0
+      },
+      "axeMonitorPagesTested": 816
+    },
+    {
+      "domain": "securemail.opwdd.ny.gov",
+      "agency": "OPWDD",
+      "axeMonitorScore": 40,
+      "siteImproveScore": null,
+      "auditorScore": null,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": {
+        "total": 18,
+        "critical": 0,
+        "serious": 17,
+        "moderate": 1,
+        "minor": 0
+      },
+      "axeMonitorPagesTested": 3
+    },
+    {
+      "domain": "parks.ny.gov",
+      "agency": "Parks",
+      "axeMonitorScore": 88,
+      "siteImproveScore": 93,
+      "auditorScore": null,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": {
+        "total": 3450,
+        "critical": 46,
+        "serious": 3402,
+        "moderate": 2,
+        "minor": 0
+      },
+      "axeMonitorPagesTested": 802
+    },
+    {
+      "domain": "mybenefits.ny.gov",
+      "agency": "OTDA",
+      "axeMonitorScore": 40,
+      "siteImproveScore": null,
+      "auditorScore": 79,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": {
+        "total": 2,
+        "critical": 0,
+        "serious": 2,
+        "moderate": 0,
+        "minor": 0
+      },
+      "axeMonitorPagesTested": 1
+    },
+    {
+      "domain": "broadband.ny.gov",
+      "agency": "Governor",
+      "axeMonitorScore": 52,
+      "siteImproveScore": 89,
+      "auditorScore": null,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": {
+        "total": 234,
+        "critical": 2,
+        "serious": 232,
+        "moderate": 0,
+        "minor": 0
+      },
+      "axeMonitorPagesTested": 33
+    },
+    {
+      "domain": "governor.ny.gov",
+      "agency": "Governor",
+      "axeMonitorScore": 59,
+      "siteImproveScore": 86,
+      "auditorScore": null,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": {
+        "total": 4698,
+        "critical": 135,
+        "serious": 4563,
+        "moderate": 0,
+        "minor": 0
+      },
+      "axeMonitorPagesTested": 443
+    },
+    {
+      "domain": "omig.ny.gov",
+      "agency": "OMIG",
+      "axeMonitorScore": 40,
+      "siteImproveScore": 89,
+      "auditorScore": null,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": {
+        "total": 210,
+        "critical": 2,
+        "serious": 208,
+        "moderate": 0,
+        "minor": 0
+      },
+      "axeMonitorPagesTested": 163
+    },
+    {
+      "domain": "mtaig.ny.gov",
+      "agency": "MTAIG",
+      "axeMonitorScore": 40,
+      "siteImproveScore": null,
+      "auditorScore": null,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": {
+        "total": 152,
+        "critical": 0,
+        "serious": 152,
+        "moderate": 0,
+        "minor": 0
+      },
+      "axeMonitorPagesTested": 31
+    },
+    {
+      "domain": "ecfsa.ny.gov",
+      "agency": "OSC",
+      "axeMonitorScore": 59,
+      "siteImproveScore": 92,
+      "auditorScore": null,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": {
+        "total": 1132,
+        "critical": 0,
+        "serious": 1132,
+        "moderate": 0,
+        "minor": 0
+      },
+      "axeMonitorPagesTested": 141
+    },
+    {
+      "domain": "grantsmanagement.ny.gov",
+      "agency": "OSC",
+      "axeMonitorScore": 83,
+      "siteImproveScore": 92,
+      "auditorScore": null,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": {
+        "total": 50,
+        "critical": 6,
+        "serious": 44,
+        "moderate": 0,
+        "minor": 0
+      },
+      "axeMonitorPagesTested": 20
+    },
+    {
+      "domain": "opengovernment.ny.gov",
+      "agency": "OSC",
+      "axeMonitorScore": 40,
+      "siteImproveScore": 90,
+      "auditorScore": null,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": {
+        "total": 458,
+        "critical": 0,
+        "serious": 458,
+        "moderate": 0,
+        "minor": 0
+      },
+      "axeMonitorPagesTested": 55
+    },
+    {
+      "domain": "ovs.ny.gov",
+      "agency": "Office of Victim Services",
+      "axeMonitorScore": 58,
+      "siteImproveScore": 90,
+      "auditorScore": null,
+      "teamScore": 20,
+      "blocked": false,
+      "axeMonitorIssues": {
+        "total": 486,
+        "critical": 4,
+        "serious": 482,
+        "moderate": 0,
+        "minor": 0
+      },
+      "axeMonitorPagesTested": 41
+    },
+    {
+      "domain": "pcfb.ny.gov",
+      "agency": "PCFB",
+      "axeMonitorScore": 35,
+      "siteImproveScore": 92,
+      "auditorScore": null,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": {
+        "total": 468,
+        "critical": 62,
+        "serious": 406,
+        "moderate": 0,
+        "minor": 0
+      },
+      "axeMonitorPagesTested": 57
+    },
+    {
+      "domain": "perb.ny.gov",
+      "agency": "PERB",
+      "axeMonitorScore": 63,
+      "siteImproveScore": 87,
+      "auditorScore": null,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": {
+        "total": 1701,
+        "critical": 2,
+        "serious": 1699,
+        "moderate": 0,
+        "minor": 0
+      },
+      "axeMonitorPagesTested": 130
+    },
+    {
+      "domain": "scoc.ny.gov",
+      "agency": "SCOC",
+      "axeMonitorScore": 55,
+      "siteImproveScore": 90,
+      "auditorScore": null,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": {
+        "total": 867,
+        "critical": 0,
+        "serious": 867,
+        "moderate": 0,
+        "minor": 0
+      },
+      "axeMonitorPagesTested": 75
+    },
+    {
+      "domain": "lamp.sla.ny.gov",
+      "agency": "SLA",
+      "axeMonitorScore": 80,
+      "siteImproveScore": null,
+      "auditorScore": null,
+      "teamScore": 20,
+      "blocked": false,
+      "axeMonitorIssues": {
+        "total": 1,
+        "critical": 0,
+        "serious": 0,
+        "moderate": 1,
+        "minor": 0
+      },
+      "axeMonitorPagesTested": 1
+    },
+    {
+      "domain": "sla.ny.gov",
+      "agency": "SLA",
+      "axeMonitorScore": 61,
+      "siteImproveScore": 91,
+      "auditorScore": 15,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": {
+        "total": 2461,
+        "critical": 10,
+        "serious": 2450,
+        "moderate": 1,
+        "minor": 0
+      },
+      "axeMonitorPagesTested": 163
+    },
+    {
+      "domain": "nyconnects.ny.gov",
+      "agency": "SOFA",
+      "axeMonitorScore": 100,
+      "siteImproveScore": null,
+      "auditorScore": null,
+      "teamScore": 60,
+      "blocked": false,
+      "axeMonitorIssues": {
+        "total": 0,
+        "critical": 0,
+        "serious": 0,
+        "moderate": 0,
+        "minor": 0
+      },
+      "axeMonitorPagesTested": 71
+    },
+    {
+      "domain": "planforaging.ny.gov",
+      "agency": "SOFA",
+      "axeMonitorScore": 69,
+      "siteImproveScore": 94,
+      "auditorScore": null,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": {
+        "total": 1513,
+        "critical": 0,
+        "serious": 1513,
+        "moderate": 0,
+        "minor": 0
+      },
+      "axeMonitorPagesTested": 163
+    },
+    {
+      "domain": "alert.ny.gov",
+      "agency": "DSP",
+      "axeMonitorScore": 79,
+      "siteImproveScore": 92,
+      "auditorScore": null,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": {
+        "total": 88,
+        "critical": 0,
+        "serious": 88,
+        "moderate": 0,
+        "minor": 0
+      },
+      "axeMonitorPagesTested": 17
+    },
+    {
+      "domain": "sfs.ny.gov",
+      "agency": "OSC",
+      "axeMonitorScore": 75,
+      "siteImproveScore": null,
+      "auditorScore": null,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": {
+        "total": 15,
+        "critical": 2,
+        "serious": 13,
+        "moderate": 0,
+        "minor": 0
+      },
+      "axeMonitorPagesTested": 21
+    },
+    {
+      "domain": "definedcontribution.ny.gov",
+      "agency": "DOB",
+      "axeMonitorScore": 100,
+      "siteImproveScore": null,
+      "auditorScore": null,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": {
+        "total": 0,
+        "critical": 0,
+        "serious": 0,
+        "moderate": 0,
+        "minor": 0
+      },
+      "axeMonitorPagesTested": 1
+    },
+    {
+      "domain": "edi.wcb.ny.gov",
+      "agency": "WCB",
+      "axeMonitorScore": 45,
+      "siteImproveScore": null,
+      "auditorScore": null,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": {
+        "total": 69,
+        "critical": 3,
+        "serious": 66,
+        "moderate": 0,
+        "minor": 0
+      },
+      "axeMonitorPagesTested": 13
+    },
+    {
+      "domain": "justicecenter.ny.gov",
+      "agency": "JCPPSN",
+      "axeMonitorScore": 54,
+      "siteImproveScore": 90,
+      "auditorScore": null,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": {
+        "total": 2015,
+        "critical": 291,
+        "serious": 1718,
+        "moderate": 6,
+        "minor": 0
+      },
+      "axeMonitorPagesTested": 379
+    },
+    {
+      "domain": "shop.parks.ny.gov",
+      "agency": "Parks",
+      "axeMonitorScore": 40,
+      "siteImproveScore": null,
+      "auditorScore": 0,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": {
+        "total": 19,
+        "critical": 0,
+        "serious": 19,
+        "moderate": 0,
+        "minor": 0
+      },
+      "axeMonitorPagesTested": 1
+    },
+    {
+      "domain": "nysmokefree.com",
+      "agency": "DOH",
+      "axeMonitorScore": 85,
+      "siteImproveScore": null,
+      "auditorScore": null,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": {
+        "total": 319,
+        "critical": 6,
+        "serious": 313,
+        "moderate": 0,
+        "minor": 0
+      },
+      "axeMonitorPagesTested": 227
+    },
+    {
+      "domain": "sfold.wadsworth.org",
+      "agency": "DOH",
+      "axeMonitorScore": 17,
+      "siteImproveScore": null,
+      "auditorScore": null,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": {
+        "total": 266,
+        "critical": 95,
+        "serious": 171,
+        "moderate": 0,
+        "minor": 0
+      },
+      "axeMonitorPagesTested": 12
+    },
+    {
+      "domain": "seasonalworks.labor.ny.gov",
+      "agency": "DOL",
+      "axeMonitorScore": 40,
+      "siteImproveScore": null,
+      "auditorScore": null,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": {
+        "total": 4022,
+        "critical": 0,
+        "serious": 4022,
+        "moderate": 0,
+        "minor": 0
+      },
+      "axeMonitorPagesTested": 318
+    },
+    {
+      "domain": "ag.ny.gov",
+      "agency": "Department of Law",
+      "axeMonitorScore": 38,
+      "siteImproveScore": null,
+      "auditorScore": null,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": {
+        "total": 1470,
+        "critical": 227,
+        "serious": 1243,
+        "moderate": 0,
+        "minor": 0
+      },
+      "axeMonitorPagesTested": 995
+    },
+    {
+      "domain": "trafficsafety.ny.gov",
+      "agency": "DMV",
+      "axeMonitorScore": 66,
+      "siteImproveScore": 89,
+      "auditorScore": null,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": {
+        "total": 3437,
+        "critical": 27,
+        "serious": 1775,
+        "moderate": 1635,
+        "minor": 0
+      },
+      "axeMonitorPagesTested": 498
+    },
+    {
+      "domain": "dps.ny.gov",
+      "agency": "DPS",
+      "axeMonitorScore": 27,
+      "siteImproveScore": 92,
+      "auditorScore": null,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": {
+        "total": 8726,
+        "critical": 2944,
+        "serious": 5782,
+        "moderate": 0,
+        "minor": 0
+      },
+      "axeMonitorPagesTested": 943
+    },
+    {
+      "domain": "mapmybroadband.dps.ny.gov",
+      "agency": "DPS",
+      "axeMonitorScore": 70,
+      "siteImproveScore": null,
+      "auditorScore": null,
+      "teamScore": 20,
+      "blocked": false,
+      "axeMonitorIssues": {
+        "total": 1,
+        "critical": 0,
+        "serious": 1,
+        "moderate": 0,
+        "minor": 0
+      },
+      "axeMonitorPagesTested": 2
+    },
+    {
+      "domain": "paidfamilyleave.ny.gov",
+      "agency": "WCB",
+      "axeMonitorScore": 58,
+      "siteImproveScore": 92,
+      "auditorScore": null,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": {
+        "total": 1643,
+        "critical": 41,
+        "serious": 1602,
+        "moderate": 0,
+        "minor": 0
+      },
+      "axeMonitorPagesTested": 172
+    },
+    {
+      "domain": "aging.ny.gov",
+      "agency": "SOFA",
+      "axeMonitorScore": 59,
+      "siteImproveScore": 89,
+      "auditorScore": 43,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": {
+        "total": 3292,
+        "critical": 30,
+        "serious": 3262,
+        "moderate": 0,
+        "minor": 0
+      },
+      "axeMonitorPagesTested": 254
+    },
+    {
+      "domain": "newyorkersvolunteer.ny.gov",
+      "agency": "Governor",
+      "axeMonitorScore": 67,
+      "siteImproveScore": 91,
+      "auditorScore": null,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": {
+        "total": 269,
+        "critical": 15,
+        "serious": 254,
+        "moderate": 0,
+        "minor": 0
+      },
+      "axeMonitorPagesTested": 65
+    },
+    {
+      "domain": "empiretrail.ny.gov",
+      "agency": "Parks",
+      "axeMonitorScore": 39,
+      "siteImproveScore": 84,
+      "auditorScore": null,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": {
+        "total": 234,
+        "critical": 63,
+        "serious": 171,
+        "moderate": 0,
+        "minor": 0
+      },
+      "axeMonitorPagesTested": 67
+    },
+    {
+      "domain": "assembly.ny.gov",
+      "agency": "NYS Assembly",
+      "axeMonitorScore": 77,
+      "siteImproveScore": null,
+      "auditorScore": null,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": {
+        "total": 8036,
+        "critical": 232,
+        "serious": 865,
+        "moderate": 1018,
+        "minor": 5921
+      },
+      "axeMonitorPagesTested": 1001
+    },
+    {
+      "domain": "franchiseoversightboard.ny.gov",
+      "agency": "Gaming",
+      "axeMonitorScore": 56,
+      "siteImproveScore": 91,
+      "auditorScore": null,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": {
+        "total": 481,
+        "critical": 7,
+        "serious": 474,
+        "moderate": 0,
+        "minor": 0
+      },
+      "axeMonitorPagesTested": 87
+    },
+    {
+      "domain": "gaming.ny.gov",
+      "agency": "Gaming",
+      "axeMonitorScore": 53,
+      "siteImproveScore": 90,
+      "auditorScore": null,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": {
+        "total": 2274,
+        "critical": 130,
+        "serious": 1044,
+        "moderate": 1100,
+        "minor": 0
+      },
+      "axeMonitorPagesTested": 284
+    },
+    {
+      "domain": "queencityforward.dot.ny.gov",
+      "agency": "DOT",
+      "axeMonitorScore": 0,
+      "siteImproveScore": null,
+      "auditorScore": null,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": {
+        "total": 22,
+        "critical": 12,
+        "serious": 10,
+        "moderate": 0,
+        "minor": 0
+      },
+      "axeMonitorPagesTested": 1
+    },
+    {
+      "domain": "knowledgebank.criminaljustice.ny.gov",
+      "agency": "DCJS",
+      "axeMonitorScore": 70,
+      "siteImproveScore": 90,
+      "auditorScore": null,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": {
+        "total": 540,
+        "critical": 0,
+        "serious": 540,
+        "moderate": 0,
+        "minor": 0
+      },
+      "axeMonitorPagesTested": 130
+    },
+    {
+      "domain": "mtb.wadsworth.org",
+      "agency": "DOH",
+      "axeMonitorScore": 0,
+      "siteImproveScore": null,
+      "auditorScore": null,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": {
+        "total": 31,
+        "critical": 28,
+        "serious": 3,
+        "moderate": 0,
+        "minor": 0
+      },
+      "axeMonitorPagesTested": 1
+    },
+    {
+      "domain": "boards.criminaljustice.ny.gov",
+      "agency": "DCJS",
+      "axeMonitorScore": 76,
+      "siteImproveScore": 93,
+      "auditorScore": null,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": {
+        "total": 13,
+        "critical": 2,
+        "serious": 11,
+        "moderate": 0,
+        "minor": 0
+      },
+      "axeMonitorPagesTested": 14
+    },
+    {
+      "domain": "criminaljustice.ny.gov",
+      "agency": "DCJS",
+      "axeMonitorScore": 49,
+      "siteImproveScore": 89,
+      "auditorScore": null,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": {
+        "total": 3929,
+        "critical": 12,
+        "serious": 3917,
+        "moderate": 0,
+        "minor": 0
+      },
+      "axeMonitorPagesTested": 596
+    },
+    {
+      "domain": "gunsafety.ny.gov",
+      "agency": "DCJS",
+      "axeMonitorScore": 72,
+      "siteImproveScore": 93,
+      "auditorScore": null,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": {
+        "total": 64,
+        "critical": 0,
+        "serious": 64,
+        "moderate": 0,
+        "minor": 0
+      },
+      "axeMonitorPagesTested": 24
+    },
+    {
+      "domain": "policereform.ny.gov",
+      "agency": "DCJS",
+      "axeMonitorScore": 55,
+      "siteImproveScore": 92,
+      "auditorScore": null,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": {
+        "total": 2948,
+        "critical": 0,
+        "serious": 2948,
+        "moderate": 0,
+        "minor": 0
+      },
+      "axeMonitorPagesTested": 234
+    },
+    {
+      "domain": "orthos.dhses.ny.gov",
+      "agency": "DHSES",
+      "axeMonitorScore": 27,
+      "siteImproveScore": null,
+      "auditorScore": null,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": {
+        "total": 17,
+        "critical": 2,
+        "serious": 15,
+        "moderate": 0,
+        "minor": 0
+      },
+      "axeMonitorPagesTested": 3
+    },
+    {
+      "domain": "portal.hcr.ny.gov",
+      "agency": "DHCR",
+      "axeMonitorScore": 40,
+      "siteImproveScore": null,
+      "auditorScore": null,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": {
+        "total": 2,
+        "critical": 0,
+        "serious": 2,
+        "moderate": 0,
+        "minor": 0
+      },
+      "axeMonitorPagesTested": 1
+    },
+    {
+      "domain": "nysl.nysed.gov",
+      "agency": "NYSED",
+      "axeMonitorScore": 40,
+      "siteImproveScore": null,
+      "auditorScore": null,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": {
+        "total": 4702,
+        "critical": 4,
+        "serious": 4698,
+        "moderate": 0,
+        "minor": 0
+      },
+      "axeMonitorPagesTested": 586
+    },
+    {
+      "domain": "nyscr.ny.gov",
+      "agency": "ESD",
+      "axeMonitorScore": 92,
+      "siteImproveScore": 91,
+      "auditorScore": null,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": {
+        "total": 7,
+        "critical": 0,
+        "serious": 7,
+        "moderate": 0,
+        "minor": 0
+      },
+      "axeMonitorPagesTested": 15
+    },
+    {
+      "domain": "regionalcouncils.ny.gov",
+      "agency": "ESD",
+      "axeMonitorScore": 37,
+      "siteImproveScore": 87,
+      "auditorScore": null,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": {
+        "total": 2184,
+        "critical": 95,
+        "serious": 2089,
+        "moderate": 0,
+        "minor": 0
+      },
+      "axeMonitorPagesTested": 272
+    },
+    {
+      "domain": "taste.ny.gov",
+      "agency": "ESD",
+      "axeMonitorScore": 65,
+      "siteImproveScore": 88,
+      "auditorScore": null,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": {
+        "total": 231,
+        "critical": 0,
+        "serious": 231,
+        "moderate": 0,
+        "minor": 0
+      },
+      "axeMonitorPagesTested": 29
+    },
+    {
+      "domain": "bonds.hcr.ny.gov",
+      "agency": "DHCR",
+      "axeMonitorScore": 31,
+      "siteImproveScore": null,
+      "auditorScore": null,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": {
+        "total": 1705,
+        "critical": 416,
+        "serious": 1289,
+        "moderate": 0,
+        "minor": 0
+      },
+      "axeMonitorPagesTested": 224
+    },
+    {
+      "domain": "greenbank.ny.gov",
+      "agency": "NYSERDA",
+      "axeMonitorScore": 2,
+      "siteImproveScore": null,
+      "auditorScore": null,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": {
+        "total": 194,
+        "critical": 82,
+        "serious": 112,
+        "moderate": 0,
+        "minor": 0
+      },
+      "axeMonitorPagesTested": 86
+    },
+    {
+      "domain": "efc.ny.gov",
+      "agency": "Environmental Facilities Corporation",
+      "axeMonitorScore": 73,
+      "siteImproveScore": 91,
+      "auditorScore": null,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": {
+        "total": 1377,
+        "critical": 12,
+        "serious": 1365,
+        "moderate": 0,
+        "minor": 0
+      },
+      "axeMonitorPagesTested": 151
+    },
+    {
+      "domain": "nycasinos.ny.gov",
+      "agency": "Gaming",
+      "axeMonitorScore": 51,
+      "siteImproveScore": 91,
+      "auditorScore": null,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": {
+        "total": 609,
+        "critical": 41,
+        "serious": 568,
+        "moderate": 0,
+        "minor": 0
+      },
+      "axeMonitorPagesTested": 93
+    },
+    {
+      "domain": "hudsongreenway.ny.gov",
+      "agency": "Hudson River Valley Greenway",
+      "axeMonitorScore": 56,
+      "siteImproveScore": 94,
+      "auditorScore": null,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": {
+        "total": 580,
+        "critical": 0,
+        "serious": 400,
+        "moderate": 179,
+        "minor": 1
+      },
+      "axeMonitorPagesTested": 43
+    },
+    {
+      "domain": "hrbrrd.ny.gov",
+      "agency": "Hudson River-Black River Regulating District",
+      "axeMonitorScore": 40,
+      "siteImproveScore": null,
+      "auditorScore": null,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": {
+        "total": 354,
+        "critical": 4,
+        "serious": 248,
+        "moderate": 102,
+        "minor": 0
+      },
+      "axeMonitorPagesTested": 104
+    },
+    {
+      "domain": "its.ny.gov",
+      "agency": "ITS",
+      "axeMonitorScore": 82,
+      "siteImproveScore": 91,
+      "auditorScore": null,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": {
+        "total": 1006,
+        "critical": 92,
+        "serious": 914,
+        "moderate": 0,
+        "minor": 0
+      },
+      "axeMonitorPagesTested": 386
+    },
+    {
+      "domain": "nki.rfmh.org",
+      "agency": "OMH",
+      "axeMonitorScore": 40,
+      "siteImproveScore": null,
+      "auditorScore": null,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": {
+        "total": 1490,
+        "critical": 11,
+        "serious": 1479,
+        "moderate": 0,
+        "minor": 0
+      },
+      "axeMonitorPagesTested": 457
+    },
+    {
+      "domain": "nyspi.org",
+      "agency": "OMH",
+      "axeMonitorScore": 41,
+      "siteImproveScore": null,
+      "auditorScore": null,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": {
+        "total": 9722,
+        "critical": 28,
+        "serious": 9694,
+        "moderate": 0,
+        "minor": 0
+      },
+      "axeMonitorPagesTested": 361
+    },
+    {
+      "domain": "ontrackny.org",
+      "agency": "OMH",
+      "axeMonitorScore": 29,
+      "siteImproveScore": null,
+      "auditorScore": null,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": {
+        "total": 1474,
+        "critical": 334,
+        "serious": 1134,
+        "moderate": 6,
+        "minor": 0
+      },
+      "axeMonitorPagesTested": 270
+    },
+    {
+      "domain": "ny.gov",
+      "agency": "ITS",
+      "axeMonitorScore": 62,
+      "siteImproveScore": 87,
+      "auditorScore": null,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": {
+        "total": 9780,
+        "critical": 5666,
+        "serious": 4114,
+        "moderate": 0,
+        "minor": 0
+      },
+      "axeMonitorPagesTested": 876
+    },
+    {
+      "domain": "comet.ogs.ny.gov",
+      "agency": "OGS",
+      "axeMonitorScore": 0,
+      "siteImproveScore": null,
+      "auditorScore": null,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": {
+        "total": 95,
+        "critical": 16,
+        "serious": 79,
+        "moderate": 0,
+        "minor": 0
+      },
+      "axeMonitorPagesTested": 8
+    },
+    {
+      "domain": "empirestateplaza.ny.gov",
+      "agency": "OGS",
+      "axeMonitorScore": 79,
+      "siteImproveScore": 91,
+      "auditorScore": null,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": {
+        "total": 4416,
+        "critical": 59,
+        "serious": 4357,
+        "moderate": 0,
+        "minor": 0
+      },
+      "axeMonitorPagesTested": 453
+    },
+    {
+      "domain": "ig.ny.gov",
+      "agency": "ITS",
+      "axeMonitorScore": 74,
+      "siteImproveScore": 90,
+      "auditorScore": null,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": {
+        "total": 439,
+        "critical": 0,
+        "serious": 439,
+        "moderate": 0,
+        "minor": 0
+      },
+      "axeMonitorPagesTested": 61
+    },
+    {
+      "domain": "projectsunlight.ny.gov",
+      "agency": "JCOPE",
+      "axeMonitorScore": 100,
+      "siteImproveScore": null,
+      "auditorScore": null,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": {
+        "total": 0,
+        "critical": 0,
+        "serious": 0,
+        "moderate": 0,
+        "minor": 0
+      },
+      "axeMonitorPagesTested": 4
+    },
+    {
+      "domain": "canals.ny.gov",
+      "agency": "NYPA",
+      "axeMonitorScore": 0,
+      "siteImproveScore": null,
+      "auditorScore": null,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": {
+        "total": 1601,
+        "critical": 300,
+        "serious": 1301,
+        "moderate": 0,
+        "minor": 0
+      },
+      "axeMonitorPagesTested": 299
+    },
+    {
+      "domain": "archives.nysed.gov",
+      "agency": "NYSED",
+      "axeMonitorScore": 35,
+      "siteImproveScore": null,
+      "auditorScore": null,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": {
+        "total": 3484,
+        "critical": 165,
+        "serious": 2332,
+        "moderate": 987,
+        "minor": 0
+      },
+      "axeMonitorPagesTested": 999
+    },
+    {
+      "domain": "webapps.oasas.ny.gov",
+      "agency": "OASAS",
+      "axeMonitorScore": 39,
+      "siteImproveScore": null,
+      "auditorScore": null,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": {
+        "total": 161967,
+        "critical": 53,
+        "serious": 161914,
+        "moderate": 0,
+        "minor": 0
+      },
+      "axeMonitorPagesTested": 990
+    },
+    {
+      "domain": "oer.ny.gov",
+      "agency": "OER",
+      "axeMonitorScore": 66,
+      "siteImproveScore": 91,
+      "auditorScore": null,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": {
+        "total": 1279,
+        "critical": 2,
+        "serious": 1277,
+        "moderate": 0,
+        "minor": 0
+      },
+      "axeMonitorPagesTested": 114
+    },
+    {
+      "domain": "missingpersons.omh.ny.gov",
+      "agency": "OMH",
+      "axeMonitorScore": 0,
+      "siteImproveScore": null,
+      "auditorScore": null,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": {
+        "total": 10,
+        "critical": 6,
+        "serious": 4,
+        "moderate": 0,
+        "minor": 0
+      },
+      "axeMonitorPagesTested": 1
+    },
+    {
+      "domain": "omh.ny.gov",
+      "agency": "OMH",
+      "axeMonitorScore": 63,
+      "siteImproveScore": 81,
+      "auditorScore": 50,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": {
+        "total": 1500,
+        "critical": 229,
+        "serious": 1271,
+        "moderate": 0,
+        "minor": 0
+      },
+      "axeMonitorPagesTested": 556
+    },
+    {
+      "domain": "bewell.ny.gov",
+      "agency": "OMH",
+      "axeMonitorScore": 45,
+      "siteImproveScore": 91,
+      "auditorScore": null,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": {
+        "total": 153,
+        "critical": 16,
+        "serious": 137,
+        "moderate": 0,
+        "minor": 0
+      },
+      "axeMonitorPagesTested": 27
+    },
+    {
+      "domain": "practiceinnovations.org",
+      "agency": "OMH",
+      "axeMonitorScore": 1,
+      "siteImproveScore": null,
+      "auditorScore": null,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": {
+        "total": 10424,
+        "critical": 3951,
+        "serious": 6456,
+        "moderate": 17,
+        "minor": 0
+      },
+      "axeMonitorPagesTested": 1000
+    },
+    {
+      "domain": "projectteachny.org",
+      "agency": "OMH",
+      "axeMonitorScore": 3,
+      "siteImproveScore": null,
+      "auditorScore": null,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": {
+        "total": 7633,
+        "critical": 2152,
+        "serious": 5481,
+        "moderate": 0,
+        "minor": 0
+      },
+      "axeMonitorPagesTested": 441
+    },
+    {
+      "domain": "tax.ny.gov",
+      "agency": "DTF",
+      "axeMonitorScore": 94,
+      "siteImproveScore": null,
+      "auditorScore": null,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": {
+        "total": 266,
+        "critical": 126,
+        "serious": 140,
+        "moderate": 0,
+        "minor": 0
+      },
+      "axeMonitorPagesTested": 989
+    },
+    {
+      "domain": "nysafe.omh.ny.gov",
+      "agency": "OMH",
+      "axeMonitorScore": 0,
+      "siteImproveScore": null,
+      "auditorScore": null,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": {
+        "total": 11,
+        "critical": 4,
+        "serious": 7,
+        "moderate": 0,
+        "minor": 0
+      },
+      "axeMonitorPagesTested": 1
+    },
+    {
+      "domain": "pbss.thruway.ny.gov",
+      "agency": "NYSTA",
+      "axeMonitorScore": 40,
+      "siteImproveScore": null,
+      "auditorScore": null,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": {
+        "total": 4,
+        "critical": 0,
+        "serious": 4,
+        "moderate": 0,
+        "minor": 0
+      },
+      "axeMonitorPagesTested": 2
+    },
+    {
+      "domain": "dhses.ny.gov",
+      "agency": "DHSES",
+      "axeMonitorScore": 80,
+      "siteImproveScore": 90,
+      "auditorScore": null,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": {
+        "total": 4018,
+        "critical": 493,
+        "serious": 3525,
+        "moderate": 0,
+        "minor": 0
+      },
+      "axeMonitorPagesTested": 919
+    },
+    {
+      "domain": "nifa.ny.gov",
+      "agency": "Nassau County Interim Finance Authority",
+      "axeMonitorScore": 94,
+      "siteImproveScore": 89,
+      "auditorScore": null,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": {
+        "total": 220,
+        "critical": 0,
+        "serious": 220,
+        "moderate": 0,
+        "minor": 0
+      },
+      "axeMonitorPagesTested": 298
+    },
+    {
+      "domain": "ww3.nysif.com",
+      "agency": "NYSIF",
+      "axeMonitorScore": 2,
+      "siteImproveScore": null,
+      "auditorScore": null,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": {
+        "total": 6244,
+        "critical": 2471,
+        "serious": 3773,
+        "moderate": 0,
+        "minor": 0
+      },
+      "axeMonitorPagesTested": 611
+    },
+    {
+      "domain": "mohawkvalleyfcu.org",
+      "agency": "MVFCU",
+      "axeMonitorScore": 90,
+      "siteImproveScore": null,
+      "auditorScore": null,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": {
+        "total": 4,
+        "critical": 0,
+        "serious": 4,
+        "moderate": 0,
+        "minor": 0
+      },
+      "axeMonitorPagesTested": 24
+    },
+    {
+      "domain": "liafcu.org",
+      "agency": "LIAFCU",
+      "axeMonitorScore": 0,
+      "siteImproveScore": null,
+      "auditorScore": null,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": {
+        "total": 1226,
+        "critical": 239,
+        "serious": 987,
+        "moderate": 0,
+        "minor": 0
+      },
+      "axeMonitorPagesTested": 56
+    },
+    {
+      "domain": "ils.ny.gov",
+      "agency": "ILS",
+      "axeMonitorScore": 0,
+      "siteImproveScore": null,
+      "auditorScore": null,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": {
+        "total": 118,
+        "critical": 102,
+        "serious": 16,
+        "moderate": 0,
+        "minor": 0
+      },
+      "axeMonitorPagesTested": 92
+    },
+    {
+      "domain": "naturalheritagetrust.org",
+      "agency": "NHT",
+      "axeMonitorScore": 33,
+      "siteImproveScore": null,
+      "auditorScore": null,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": {
+        "total": 1361,
+        "critical": 579,
+        "serious": 782,
+        "moderate": 0,
+        "minor": 0
+      },
+      "axeMonitorPagesTested": 166
+    },
+    {
+      "domain": "iola.org",
+      "agency": "IOLA",
+      "axeMonitorScore": 56,
+      "siteImproveScore": null,
+      "auditorScore": null,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": {
+        "total": 138,
+        "critical": 46,
+        "serious": 92,
+        "moderate": 0,
+        "minor": 0
+      },
+      "axeMonitorPagesTested": 49
+    },
+    {
+      "domain": "mta.info",
+      "agency": "MTA",
+      "axeMonitorScore": 39,
+      "siteImproveScore": null,
+      "auditorScore": null,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": {
+        "total": 9232,
+        "critical": 96,
+        "serious": 9135,
+        "moderate": 1,
+        "minor": 0
+      },
+      "axeMonitorPagesTested": 913
+    },
+    {
+      "domain": "panynj.gov",
+      "agency": "PANYNJ",
+      "axeMonitorScore": 100,
+      "siteImproveScore": null,
+      "auditorScore": null,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": null,
+      "axeMonitorPagesTested": 1
+    },
+    {
+      "domain": "environmentalbondact.ny.gov",
+      "agency": "DOS",
+      "axeMonitorScore": 74,
+      "siteImproveScore": 86,
+      "auditorScore": null,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": {
+        "total": 32,
+        "critical": 2,
+        "serious": 30,
+        "moderate": 0,
+        "minor": 0
+      },
+      "axeMonitorPagesTested": 36
+    },
+    {
+      "domain": "gisservices.dec.ny.gov",
+      "agency": "DEC",
+      "axeMonitorScore": 10,
+      "siteImproveScore": null,
+      "auditorScore": 0,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": {
+        "total": 67,
+        "critical": 55,
+        "serious": 12,
+        "moderate": 0,
+        "minor": 0
+      },
+      "axeMonitorPagesTested": 4
+    },
+    {
+      "domain": "reports.ethics.ny.gov",
+      "agency": "Ethics",
+      "axeMonitorScore": 95,
+      "siteImproveScore": null,
+      "auditorScore": null,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": {
+        "total": 8,
+        "critical": 6,
+        "serious": 2,
+        "moderate": 0,
+        "minor": 0
+      },
+      "axeMonitorPagesTested": 20
+    },
+    {
+      "domain": "mealsites.aging.ny.gov",
+      "agency": "SOFA",
+      "axeMonitorScore": 100,
+      "siteImproveScore": null,
+      "auditorScore": null,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": null,
+      "axeMonitorPagesTested": 1
+    },
+    {
+      "domain": "hs.ocfs.ny.gov",
+      "agency": "OCFS",
+      "axeMonitorScore": 100,
+      "siteImproveScore": null,
+      "auditorScore": 22,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": null,
+      "axeMonitorPagesTested": 1
+    },
+    {
+      "domain": "www7b.tax.ny.gov",
+      "agency": "OMH",
+      "axeMonitorScore": 100,
+      "siteImproveScore": null,
+      "auditorScore": null,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": null,
+      "axeMonitorPagesTested": 1
+    },
+    {
+      "domain": "verification.aging.ny.gov",
+      "agency": "SOFA",
+      "axeMonitorScore": 100,
+      "siteImproveScore": null,
+      "auditorScore": null,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": null,
+      "axeMonitorPagesTested": 1
+    },
+    {
+      "domain": "summerebt.ny.gov",
+      "agency": "OTDA",
+      "axeMonitorScore": 87,
+      "siteImproveScore": null,
+      "auditorScore": null,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": {
+        "total": 2,
+        "critical": 0,
+        "serious": 2,
+        "moderate": 0,
+        "minor": 0
+      },
+      "axeMonitorPagesTested": 9
+    },
+    {
+      "domain": "havpp.hcr.ny.gov",
+      "agency": "DHCR",
+      "axeMonitorScore": 75,
+      "siteImproveScore": null,
+      "auditorScore": null,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": {
+        "total": 4,
+        "critical": 2,
+        "serious": 2,
+        "moderate": 0,
+        "minor": 0
+      },
+      "axeMonitorPagesTested": 4
+    },
+    {
+      "domain": "sspselfservice.otda.ny.gov",
+      "agency": "OTDA",
+      "axeMonitorScore": 100,
+      "siteImproveScore": null,
+      "auditorScore": 15,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": null,
+      "axeMonitorPagesTested": 1
+    },
+    {
+      "domain": "media.dps.ny.gov",
+      "agency": "DPS",
+      "axeMonitorScore": 40,
+      "siteImproveScore": null,
+      "auditorScore": null,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": {
+        "total": 8,
+        "critical": 0,
+        "serious": 6,
+        "moderate": 2,
+        "minor": 0
+      },
+      "axeMonitorPagesTested": 3
+    },
+    {
+      "domain": "appfactory.dec.ny.gov",
+      "agency": "DEC",
+      "axeMonitorScore": 100,
+      "siteImproveScore": null,
+      "auditorScore": null,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": {
+        "total": 0,
+        "critical": 0,
+        "serious": 0,
+        "moderate": 0,
+        "minor": 0
+      },
+      "axeMonitorPagesTested": 1
+    },
+    {
+      "domain": "apps.omig.ny.gov",
+      "agency": "OMIG",
+      "axeMonitorScore": 40,
+      "siteImproveScore": null,
+      "auditorScore": 85,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": {
+        "total": 6,
+        "critical": 0,
+        "serious": 6,
+        "moderate": 0,
+        "minor": 0
+      },
+      "axeMonitorPagesTested": 1
+    },
+    {
+      "domain": "bc.dot.ny.gov",
+      "agency": "DOT",
+      "axeMonitorScore": 100,
+      "siteImproveScore": null,
+      "auditorScore": null,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": {
+        "total": 0,
+        "critical": 0,
+        "serious": 0,
+        "moderate": 0,
+        "minor": 0
+      },
+      "axeMonitorPagesTested": 19
+    },
+    {
+      "domain": "apps.agriculture.ny.gov",
+      "agency": "Ag&Markets",
+      "axeMonitorScore": 40,
+      "siteImproveScore": null,
+      "auditorScore": null,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": {
+        "total": 5308,
+        "critical": 0,
+        "serious": 5308,
+        "moderate": 0,
+        "minor": 0
+      },
+      "axeMonitorPagesTested": 588
+    },
+    {
+      "domain": "sads.aging.ny.gov",
+      "agency": "SOFA",
+      "axeMonitorScore": null,
+      "siteImproveScore": null,
+      "auditorScore": null,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": null,
+      "axeMonitorPagesTested": null
+    },
+    {
+      "domain": "respite.aging.ny.gov",
+      "agency": "SOFA",
+      "axeMonitorScore": 100,
+      "siteImproveScore": null,
+      "auditorScore": null,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": null,
+      "axeMonitorPagesTested": 1
+    },
+    {
+      "domain": "public.nydmvreservation.com",
+      "agency": "DMV",
+      "axeMonitorScore": 100,
+      "siteImproveScore": null,
+      "auditorScore": null,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": {
+        "total": 0,
+        "critical": 0,
+        "serious": 0,
+        "moderate": 0,
+        "minor": 0
+      },
+      "axeMonitorPagesTested": 1
+    },
+    {
+      "domain": "regcomp.dot.ny.gov",
+      "agency": "DOT",
+      "axeMonitorScore": 100,
+      "siteImproveScore": null,
+      "auditorScore": null,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": {
+        "total": 0,
+        "critical": 0,
+        "serious": 0,
+        "moderate": 0,
+        "minor": 0
+      },
+      "axeMonitorPagesTested": 1
+    },
+    {
+      "domain": "online2.ogs.ny.gov",
+      "agency": "OGS",
+      "axeMonitorScore": 10,
+      "siteImproveScore": null,
+      "auditorScore": null,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": {
+        "total": 10,
+        "critical": 5,
+        "serious": 5,
+        "moderate": 0,
+        "minor": 0
+      },
+      "axeMonitorPagesTested": 4
+    },
+    {
+      "domain": "apps.health.ny.gov",
+      "agency": "DOH",
+      "axeMonitorScore": null,
+      "siteImproveScore": null,
+      "auditorScore": 32,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": null,
+      "axeMonitorPagesTested": null
+    },
+    {
+      "domain": "onboard.wcb.ny.gov",
+      "agency": "WCB",
+      "axeMonitorScore": 100,
+      "siteImproveScore": null,
+      "auditorScore": null,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": null,
+      "axeMonitorPagesTested": 1
+    },
+    {
+      "domain": "findaprogram.omh.ny.gov",
+      "agency": "OMH",
+      "axeMonitorScore": 0,
+      "siteImproveScore": null,
+      "auditorScore": null,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": {
+        "total": 1,
+        "critical": 1,
+        "serious": 0,
+        "moderate": 0,
+        "minor": 0
+      },
+      "axeMonitorPagesTested": 1
+    },
+    {
+      "domain": "languageaccess.ny.gov",
+      "agency": "ITS",
+      "axeMonitorScore": 40,
+      "siteImproveScore": null,
+      "auditorScore": null,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": {
+        "total": 1,
+        "critical": 0,
+        "serious": 1,
+        "moderate": 0,
+        "minor": 0
+      },
+      "axeMonitorPagesTested": 1
+    },
+    {
+      "domain": "cw.ocfs.ny.gov",
+      "agency": "OCFS",
+      "axeMonitorScore": 50,
+      "siteImproveScore": null,
+      "auditorScore": null,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": {
+        "total": 1,
+        "critical": 1,
+        "serious": 0,
+        "moderate": 0,
+        "minor": 0
+      },
+      "axeMonitorPagesTested": 2
+    },
+    {
+      "domain": "buylegal.cannabis.ny.gov",
+      "agency": "OCM",
+      "axeMonitorScore": 0,
+      "siteImproveScore": null,
+      "auditorScore": null,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": {
+        "total": 9,
+        "critical": 3,
+        "serious": 6,
+        "moderate": 0,
+        "minor": 0
+      },
+      "axeMonitorPagesTested": 1
+    },
+    {
+      "domain": "nyconnects.aging.ny.gov",
+      "agency": "SOFA",
+      "axeMonitorScore": 100,
+      "siteImproveScore": null,
+      "auditorScore": null,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": null,
+      "axeMonitorPagesTested": 1
+    },
+    {
+      "domain": "online.ogs.ny.gov",
+      "agency": "OGS",
+      "axeMonitorScore": 0,
+      "siteImproveScore": null,
+      "auditorScore": 0,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": {
+        "total": 2,
+        "critical": 1,
+        "serious": 1,
+        "moderate": 0,
+        "minor": 0
+      },
+      "axeMonitorPagesTested": 1
+    },
+    {
+      "domain": "nyserap.otda.ny.gov",
+      "agency": "OTDA",
+      "axeMonitorScore": 0,
+      "siteImproveScore": null,
+      "auditorScore": null,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": {
+        "total": 3,
+        "critical": 2,
+        "serious": 1,
+        "moderate": 0,
+        "minor": 0
+      },
+      "axeMonitorPagesTested": 1
+    },
+    {
+      "domain": "ets.dps.ny.gov",
+      "agency": "DPS",
+      "axeMonitorScore": null,
+      "siteImproveScore": null,
+      "auditorScore": null,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": null,
+      "axeMonitorPagesTested": null
+    },
+    {
+      "domain": "wcb.ny.gov",
+      "agency": "WCB",
+      "axeMonitorScore": 100,
+      "siteImproveScore": null,
+      "auditorScore": 45,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": null,
+      "axeMonitorPagesTested": 1
+    },
+    {
+      "domain": "documents.dps.ny.gov",
+      "agency": "DPS",
+      "axeMonitorScore": 40,
+      "siteImproveScore": null,
+      "auditorScore": null,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": {
+        "total": 1,
+        "critical": 0,
+        "serious": 1,
+        "moderate": 0,
+        "minor": 0
+      },
+      "axeMonitorPagesTested": 1
+    },
+    {
+      "domain": "appext20.dos.ny.gov",
+      "agency": "DOS",
+      "axeMonitorScore": 22,
+      "siteImproveScore": null,
+      "auditorScore": null,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": {
+        "total": 156,
+        "critical": 17,
+        "serious": 139,
+        "moderate": 0,
+        "minor": 0
+      },
+      "axeMonitorPagesTested": 18
+    },
+    {
+      "domain": "crc.aging.ny.gov",
+      "agency": "SOFA",
+      "axeMonitorScore": 100,
+      "siteImproveScore": null,
+      "auditorScore": null,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": null,
+      "axeMonitorPagesTested": 1
+    },
+    {
+      "domain": "caars.aging.ny.gov",
+      "agency": "SOFA",
+      "axeMonitorScore": 100,
+      "siteImproveScore": null,
+      "auditorScore": null,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": null,
+      "axeMonitorPagesTested": 1
+    },
+    {
+      "domain": "climatesmart.ny.gov",
+      "agency": "DEC",
+      "axeMonitorScore": 66,
+      "siteImproveScore": null,
+      "auditorScore": null,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": {
+        "total": 1137,
+        "critical": 1081,
+        "serious": 25,
+        "moderate": 31,
+        "minor": 0
+      },
+      "axeMonitorPagesTested": 31
+    },
+    {
+      "domain": "elections.ny.gov",
+      "agency": "Unattributed",
+      "axeMonitorScore": null,
+      "siteImproveScore": 92,
+      "auditorScore": null,
+      "teamScore": 20,
+      "blocked": true,
+      "axeMonitorIssues": null,
+      "axeMonitorPagesTested": null
+    },
+    {
+      "domain": "bsc.ogs.ny.gov",
+      "agency": "OGS",
+      "axeMonitorScore": null,
+      "siteImproveScore": 90,
+      "auditorScore": null,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": null,
+      "axeMonitorPagesTested": null
+    },
+    {
+      "domain": "nyess.ny.gov",
+      "agency": "DOL",
+      "axeMonitorScore": null,
+      "siteImproveScore": 93,
+      "auditorScore": null,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": null,
+      "axeMonitorPagesTested": null
+    },
+    {
+      "domain": "nysfair.ny.gov",
+      "agency": "Ag&Markets",
+      "axeMonitorScore": null,
+      "siteImproveScore": 78,
+      "auditorScore": 0,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": null,
+      "axeMonitorPagesTested": null
+    },
+    {
+      "domain": "search.its.ny.gov",
+      "agency": "ITS",
+      "axeMonitorScore": null,
+      "siteImproveScore": 94,
+      "auditorScore": null,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": null,
+      "axeMonitorPagesTested": null
+    },
+    {
+      "domain": "nysdoccslookup.doccs.ny.gov",
+      "agency": "Unattributed",
+      "axeMonitorScore": null,
+      "siteImproveScore": null,
+      "auditorScore": null,
+      "teamScore": 90,
+      "blocked": false,
+      "axeMonitorIssues": null,
+      "axeMonitorPagesTested": null
+    },
+    {
+      "domain": "leadsafeny.health.ny.gov",
+      "agency": "DOH",
+      "axeMonitorScore": null,
+      "siteImproveScore": null,
+      "auditorScore": 31,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": null,
+      "axeMonitorPagesTested": null
+    },
+    {
+      "domain": "apps.labor.ny.gov",
+      "agency": "DOL",
+      "axeMonitorScore": null,
+      "siteImproveScore": null,
+      "auditorScore": 35,
+      "teamScore": 35,
+      "blocked": false,
+      "axeMonitorIssues": null,
+      "axeMonitorPagesTested": null
+    },
+    {
+      "domain": "able.dot.ny.gov",
+      "agency": "DOT",
+      "axeMonitorScore": null,
+      "siteImproveScore": null,
+      "auditorScore": 34,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": null,
+      "axeMonitorPagesTested": null
+    },
+    {
+      "domain": "webapps.dhr.ny.gov",
+      "agency": "DHR",
+      "axeMonitorScore": null,
+      "siteImproveScore": null,
+      "auditorScore": 46,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": null,
+      "axeMonitorPagesTested": null
+    },
+    {
+      "domain": "budget.ny.gov",
+      "agency": "DOB",
+      "axeMonitorScore": null,
+      "siteImproveScore": null,
+      "auditorScore": 25,
+      "teamScore": 8,
+      "blocked": false,
+      "axeMonitorIssues": null,
+      "axeMonitorPagesTested": null
+    },
+    {
+      "domain": "memorials.veterans.ny.gov",
+      "agency": "Unattributed",
+      "axeMonitorScore": null,
+      "siteImproveScore": null,
+      "auditorScore": 10,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": null,
+      "axeMonitorPagesTested": null
+    },
+    {
+      "domain": "antidiscrimination.oer.ny.gov",
+      "agency": "OER",
+      "axeMonitorScore": null,
+      "siteImproveScore": null,
+      "auditorScore": 38,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": null,
+      "axeMonitorPagesTested": null
+    },
+    {
+      "domain": "ovscompass.ovs.ny.gov",
+      "agency": "Office of Victim Services",
+      "axeMonitorScore": null,
+      "siteImproveScore": null,
+      "auditorScore": 0,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": null,
+      "axeMonitorPagesTested": null
+    },
+    {
+      "domain": "nyenr.elections.ny.gov",
+      "agency": "Unattributed",
+      "axeMonitorScore": null,
+      "siteImproveScore": null,
+      "auditorScore": null,
+      "teamScore": 100,
+      "blocked": true,
+      "axeMonitorIssues": null,
+      "axeMonitorPagesTested": null
+    },
+    {
+      "domain": "nyovr.elections.ny.gov",
+      "agency": "Unattributed",
+      "axeMonitorScore": null,
+      "siteImproveScore": null,
+      "auditorScore": null,
+      "teamScore": null,
+      "blocked": true,
+      "axeMonitorIssues": null,
+      "axeMonitorPagesTested": null
+    },
+    {
+      "domain": "publicreporting.elections.ny.gov",
+      "agency": "Unattributed",
+      "axeMonitorScore": null,
+      "siteImproveScore": null,
+      "auditorScore": null,
+      "teamScore": 40,
+      "blocked": true,
+      "axeMonitorIssues": null,
+      "axeMonitorPagesTested": null
+    },
+    {
+      "domain": "results.elections.ny.gov",
+      "agency": "Unattributed",
+      "axeMonitorScore": null,
+      "siteImproveScore": null,
+      "auditorScore": null,
+      "teamScore": 40,
+      "blocked": true,
+      "axeMonitorIssues": null,
+      "axeMonitorPagesTested": null
+    },
+    {
+      "domain": "voterlookup.elections.ny.gov",
+      "agency": "Unattributed",
+      "axeMonitorScore": null,
+      "siteImproveScore": null,
+      "auditorScore": null,
+      "teamScore": 100,
+      "blocked": true,
+      "axeMonitorIssues": null,
+      "axeMonitorPagesTested": null
+    },
+    {
+      "domain": "apps.hcr.ny.gov",
+      "agency": "DHCR",
+      "axeMonitorScore": null,
+      "siteImproveScore": null,
+      "auditorScore": 40,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": null,
+      "axeMonitorPagesTested": null
+    },
+    {
+      "domain": "designsystem.ny.gov",
+      "agency": "ITS",
+      "axeMonitorScore": null,
+      "siteImproveScore": null,
+      "auditorScore": 61,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": null,
+      "axeMonitorPagesTested": null
+    },
+    {
+      "domain": "filings.dos.ny.gov",
+      "agency": "DOS",
+      "axeMonitorScore": null,
+      "siteImproveScore": null,
+      "auditorScore": 34,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": null,
+      "axeMonitorPagesTested": null
+    },
+    {
+      "domain": "my.ny.gov",
+      "agency": "Unattributed",
+      "axeMonitorScore": null,
+      "siteImproveScore": null,
+      "auditorScore": 25,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": null,
+      "axeMonitorPagesTested": null
+    },
+    {
+      "domain": "mypublicdashboard.ny.gov",
+      "agency": "OGS",
+      "axeMonitorScore": null,
+      "siteImproveScore": null,
+      "auditorScore": 0,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": null,
+      "axeMonitorPagesTested": null
+    },
+    {
+      "domain": "tap.hesc.ny.gov",
+      "agency": "HESC",
+      "axeMonitorScore": null,
+      "siteImproveScore": null,
+      "auditorScore": 0,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": null,
+      "axeMonitorPagesTested": null
+    },
+    {
+      "domain": "vpcr.justicecenter.ny.gov",
+      "agency": "CJN",
+      "axeMonitorScore": null,
+      "siteImproveScore": null,
+      "auditorScore": 40,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": null,
+      "axeMonitorPagesTested": null
+    },
+    {
+      "domain": "webapps.hesc.ny.gov",
+      "agency": "HESC",
+      "axeMonitorScore": null,
+      "siteImproveScore": null,
+      "auditorScore": 21,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": null,
+      "axeMonitorPagesTested": null
+    },
+    {
+      "domain": "psyckesmedicaid.omh.ny.gov",
+      "agency": "OMH",
+      "axeMonitorScore": null,
+      "siteImproveScore": null,
+      "auditorScore": 0,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": null,
+      "axeMonitorPagesTested": null
+    },
+    {
+      "domain": "arrs.health.ny.gov",
+      "agency": "DOH",
+      "axeMonitorScore": null,
+      "siteImproveScore": null,
+      "auditorScore": 34,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": null,
+      "axeMonitorPagesTested": null
+    },
+    {
+      "domain": "piyn.dot.ny.gov",
+      "agency": "DOT",
+      "axeMonitorScore": null,
+      "siteImproveScore": null,
+      "auditorScore": 32,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": null,
+      "axeMonitorPagesTested": null
+    },
+    {
+      "domain": "eieb.dot.ny.gov",
+      "agency": "DOT",
+      "axeMonitorScore": null,
+      "siteImproveScore": null,
+      "auditorScore": 40,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": null,
+      "axeMonitorPagesTested": null
+    },
+    {
+      "domain": "mpc.criminaljustice.ny.gov",
+      "agency": "DCJS",
+      "axeMonitorScore": null,
+      "siteImproveScore": null,
+      "auditorScore": 18,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": null,
+      "axeMonitorPagesTested": null
+    },
+    {
+      "domain": "sor.criminaljustice.ny.gov",
+      "agency": "DCJS",
+      "axeMonitorScore": null,
+      "siteImproveScore": null,
+      "auditorScore": 27,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": null,
+      "axeMonitorPagesTested": null
+    },
+    {
+      "domain": "rent.hcr.ny.gov",
+      "agency": "Unattributed",
+      "axeMonitorScore": null,
+      "siteImproveScore": null,
+      "auditorScore": 40,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": null,
+      "axeMonitorPagesTested": null
+    },
+    {
+      "domain": "app.budget.ny.gov",
+      "agency": "DOB",
+      "axeMonitorScore": null,
+      "siteImproveScore": null,
+      "auditorScore": 33,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": null,
+      "axeMonitorPagesTested": null
+    },
+    {
+      "domain": "cbc.justicecenter.ny.gov",
+      "agency": "CJN",
+      "axeMonitorScore": null,
+      "siteImproveScore": null,
+      "auditorScore": 0,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": null,
+      "axeMonitorPagesTested": null
+    },
+    {
+      "domain": "scheduling.labor.ny.gov",
+      "agency": "DOL",
+      "axeMonitorScore": null,
+      "siteImproveScore": null,
+      "auditorScore": 7,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": null,
+      "axeMonitorPagesTested": null
+    },
+    {
+      "domain": "ocmlicensing.ny.gov",
+      "agency": "OCM",
+      "axeMonitorScore": null,
+      "siteImproveScore": null,
+      "auditorScore": 10,
+      "teamScore": null,
+      "blocked": false,
+      "axeMonitorIssues": null,
+      "axeMonitorPagesTested": null
+    }
+  ]
+}
